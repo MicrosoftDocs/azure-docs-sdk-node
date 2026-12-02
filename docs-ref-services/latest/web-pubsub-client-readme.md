@@ -1,7 +1,7 @@
 ---
 title: 
 keywords: Azure, javascript, SDK, API, @azure/web-pubsub-client, web-pubsub
-ms.date: 06/29/2026
+ms.date: 12/02/2026
 ms.topic: reference
 ms.devlang: javascript
 ms.service: web-pubsub
@@ -99,7 +99,7 @@ await client.joinGroup(groupName);
 await client.sendToGroup(groupName, "hello world", "text");
 ```
 
-### 5. Invoke upstream events (preview)
+### 5. Invoke upstream events
 
 ```ts snippet:ReadmeSampleInvokeEvent
 import { WebPubSubClient } from "@azure/web-pubsub-client";
@@ -160,6 +160,33 @@ await stream.end();
 
 `onGroupStream` returns a subscription with `close()` for unregistering the listener. Each callback receives a `GroupStream` that is async iterable over its fragments. `openGroupStream` returns a `GroupStreamWriter` you use to `write` fragments, `end` the stream successfully, or `abort` it with an error.
 
+### 6. Use group state
+
+```ts snippet:ReadmeSampleGroupState
+import { WebPubSubClient } from "@azure/web-pubsub-client";
+
+const client = new WebPubSubClient("<client-access-url>");
+await client.start();
+
+const groupName = "group1";
+await client.joinGroup(groupName);
+
+await client.setGroupState(groupName, { status: "typing" });
+const ownState = client.getGroupState(groupName);
+console.log(`Own status: ${ownState?.status}`);
+
+client.on("group-states-changed", (e) => {
+  if (e.group === groupName) {
+    const members = client.listGroupStates(groupName);
+    console.log(`Tracked state records: ${members.length}`);
+  }
+});
+
+await client.subscribeGroupStates(groupName);
+await client.clearGroupState(groupName);
+await client.unsubscribeGroupStates(groupName);
+```
+
 ---
 
 ## Examples
@@ -190,6 +217,37 @@ client.on("stopped", () => {
   console.log(`Client has stopped`);
 });
 ```
+
+---
+
+### Observe reliable recovery
+
+With a reliable subprotocol, `recovering` is emitted once when the SDK enters recovery for an interrupted logical connection, before its first attempt. `recovered` is emitted when the active recovery socket opens for that same connection ID. Neither event is emitted for initial startup or a fresh reconnect, and retries within one recovery episode do not emit additional `recovering` events.
+
+```ts snippet:ReadmeSampleRecoveryEvents
+import { WebPubSubClient } from "@azure/web-pubsub-client";
+
+// Disabling fresh reconnect does not disable reliable recovery.
+const client = new WebPubSubClient("<client-access-url>", { autoReconnect: false });
+
+// Register listeners before starting the client.
+client.on("recovering", (e) => {
+  console.log(`Recovering connection ${e.connectionId}.`);
+});
+client.on("recovered", (e) => {
+  console.log(`Connection ${e.connectionId} recovered; message replay may still be in progress.`);
+});
+
+await client.start();
+```
+
+A successful recovery has the sequence `connected(A) → recovering(A) → recovered(A)`, without another `connected` event. If recovery fails, the existing `disconnected` event and reconnect/stopped behavior still apply. When recovery is unavailable, neither recovery event is emitted. Setting `autoReconnect: false` disables fresh reconnection, not reliable recovery.
+
+Both events provide only `connectionId`, through the exported `OnRecoveringArgs` and `OnRecoveredArgs` types. Use `client.off("recovering", listener)` or `client.off("recovered", listener)` with the registered listener to unsubscribe.
+
+`recovered` describes socket recovery, not completed retained-message replay or application synchronization. Continue handling errors from normal client operations. Calling `stop()` during an episode suppresses its later `recovered` notification; these events do not change existing shutdown or recovery behavior.
+
+Synchronous exceptions from these two event notifications are logged without interrupting recovery. A throwing listener can prevent later listeners for that notification from running; rejected promises from async listeners are not handled by this mechanism.
 
 ---
 
@@ -255,7 +313,7 @@ const client = new WebPubSubClient({
 await client.start();
 ```
 
-_To see the full code of this sample, please refer to [samples-browser](https://github.com/Azure/azure-sdk-for-js/tree/@azure/web-pubsub-client_1.1.0/sdk/web-pubsub/web-pubsub-client/samples-browser)._
+_To see the full code of this sample, please refer to [samples-browser](https://github.com/Azure/azure-sdk-for-js/tree/@azure/web-pubsub-client_1.2.0/sdk/web-pubsub/web-pubsub-client/samples-browser)._
 
 ---
 
@@ -359,6 +417,8 @@ A connection, also known as a client or a client connection, represents an indiv
 
 If a client using reliable protocols disconnects, a new WebSocket tries to establish using the connection ID of the lost connection. If the new WebSocket connection is successfully connected, the connection is recovered. Throughout the time a client is disconnected, the service retains the client's context as well as all messages that the client was subscribed to, and when the client recovers, the service will send these messages to the client. If the service returns WebSocket error code `1008` or the recovery attempt lasts more than 30 seconds, the recovery fails.
 
+The `recovering` and `recovered` events let applications observe this same-connection recovery without treating it as a new connection. See [Observe reliable recovery](#observe-reliable-recovery) for their timing and limitations.
+
 ### Reconnect
 
 Reconnection happens when the client connection drops and fails to recover. Reconnection starts a new connection and the new connection has a new connection ID. Unlike recovery, the service treats the reconnected client as a new client connection. The client connection needs to rejoin groups. By default, the client library rejoins groups after reconnection.
@@ -385,7 +445,7 @@ Each of the Web PubSub clients is safe to cache and be used as a singleton for t
 
 ## JavaScript Bundle
 
-To use this client library in the browser, first, you need to use a bundler. For details on how to do this, please refer to our [bundling documentation](https://github.com/Azure/azure-sdk-for-js/blob/@azure/web-pubsub-client_1.1.0/documentation/Bundling.md).
+To use this client library in the browser, first, you need to use a bundler. For details on how to do this, please refer to our [bundling documentation](https://github.com/Azure/azure-sdk-for-js/blob/@azure/web-pubsub-client_1.2.0/documentation/Bundling.md).
 
 ---
 
@@ -407,7 +467,7 @@ import { setLogLevel } from "@azure/logger";
 setLogLevel("info");
 ```
 
-For more detailed instructions on how to enable logs, you can look at the [@azure/logger package docs](https://github.com/Azure/azure-sdk-for-js/tree/@azure/web-pubsub-client_1.1.0/sdk/core/logger).
+For more detailed instructions on how to enable logs, you can look at the [@azure/logger package docs](https://github.com/Azure/azure-sdk-for-js/tree/@azure/web-pubsub-client_1.2.0/sdk/core/logger).
 
 - ### Live Trace
 
@@ -427,7 +487,7 @@ For more detailed instructions on how to enable logs, you can look at the [@azur
 
 ## Contributing
 
-If you'd like to contribute to this library, please read the [contributing guide](https://github.com/Azure/azure-sdk-for-js/blob/@azure/web-pubsub-client_1.1.0/CONTRIBUTING.md) to learn more about how to build and test the code.
+If you'd like to contribute to this library, please read the [contributing guide](https://github.com/Azure/azure-sdk-for-js/blob/@azure/web-pubsub-client_1.2.0/CONTRIBUTING.md) to learn more about how to build and test the code.
 
 [azure_sub]: https://azure.microsoft.com/free/
 [samples_ref]: https://github.com/Azure/azure-webpubsub/tree/main/samples/javascript/

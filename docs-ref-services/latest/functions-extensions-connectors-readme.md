@@ -7,7 +7,7 @@ ms.topic: reference
 ms.devlang: javascript
 ms.service: azure-functions
 ---
-# Azure Functions Connectors extension for TypeScript and JavaScript - version 1.0.0
+# Azure Functions Connectors extension for TypeScript and JavaScript
 
 The Azure Functions Connectors extension provides strongly typed connector triggers for Azure Functions apps written in TypeScript or JavaScript. It normalizes connector trigger payloads and adds connector-specific context types for Office 365, SharePoint Online, Microsoft Teams, and other connectors.
 
@@ -29,8 +29,10 @@ Key links:
 ### Install the packages
 
 ```bash
-npm install @azure/functions-extensions-connectors @azure/connectors @azure/functions
+npm install @azure/functions-extensions-connectors @azure/functions
 ```
+
+The extension installs [@azure/connectors](https://www.npmjs.com/package/@azure/connectors) as a dependency. Add it explicitly only if your code imports from it directly.
 
 ## Key concepts
 

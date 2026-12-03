@@ -7,7 +7,7 @@ ms.topic: reference
 ms.devlang: javascript
 ms.service: connector-namespace
 ---
-# Azure Connectors SDK for TypeScript and JavaScript - version 1.0.0
+# Azure Connectors SDK for TypeScript and JavaScript
 
 The Azure Connectors SDK provides strongly typed TypeScript and JavaScript clients for [Azure managed connectors](/connectors/connector-reference/), such as Office 365 Outlook, SharePoint Online, Microsoft Teams and many more. Use it to work with connector actions and triggers through [Connector Namespace](/azure/connector-namespace/connector-namespace-overview) from any Node.js app.
 

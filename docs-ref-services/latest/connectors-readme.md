@@ -1,6 +1,6 @@
 ---
 title: Azure Connectors SDK for JavaScript
-description: Use the Azure Connectors SDK for JavaScript to call Azure managed connector actions through Connector Namespace from Azure Functions or any Node.js app.
+description: Use the Azure Connectors SDK for JavaScript to work with Azure managed connector actions and triggers through Connector Namespace from Node.js apps.
 keywords: Azure, javascript, SDK, API, @azure/connectors, connector-namespace
 ms.date: 12/02/2026
 ms.topic: reference
@@ -9,13 +9,16 @@ ms.service: connector-namespace
 ---
 # Azure Connectors SDK for JavaScript - version 1.0.0
 
-The Azure Connectors SDK provides strongly typed TypeScript and JavaScript clients for [Azure managed connectors](/connectors/connector-reference/), such as Office 365 Outlook, SharePoint Online, Microsoft Teams and many more. Use it to call connector actions through [Connector Namespace](/azure/connector-namespace/connector-namespace-overview) from Azure Functions or any Node.js app.
+The Azure Connectors SDK provides strongly typed TypeScript and JavaScript clients for [Azure managed connectors](/connectors/connector-reference/), such as Office 365 Outlook, SharePoint Online, Microsoft Teams and many more. Use it to work with connector actions and triggers through [Connector Namespace](/azure/connector-namespace/connector-namespace-overview) from any Node.js app.
+
+For triggers in Azure Functions, use the [Azure Functions Connectors extension for JavaScript](functions-extensions-connectors-readme.md), which builds on this SDK and provides typed bindings and payload normalization.
 
 Key links:
 
 - [Source code](https://github.com/Azure/Connectors-NodeJS-SDK)
 - [Package (npm)](https://www.npmjs.com/package/@azure/connectors)
 - [API reference documentation](/javascript/api/@azure/connectors/)
+- [Azure Functions samples](https://github.com/Azure-Samples/functions-connectors-typescript)
 
 ## Getting started
 

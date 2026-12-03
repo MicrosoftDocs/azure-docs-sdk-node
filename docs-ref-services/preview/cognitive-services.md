@@ -1,10 +1,10 @@
 ---
 title: Azure Cognitive Services SDK for JavaScript
 description: Reference for Azure Cognitive Services SDK for JavaScript
-ms.date: 12/02/2026
+ms.date: 12/03/2026
 ms.topic: reference
 ms.devlang: javascript
-ms.service: azure-ai-face
+ms.service: cognitiveservices
 manager: ehansen
 ---
 # JavaScript Azure Cognitive Services modules

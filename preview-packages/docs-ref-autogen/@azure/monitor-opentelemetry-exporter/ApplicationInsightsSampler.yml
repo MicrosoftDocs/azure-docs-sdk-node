@@ -31,7 +31,9 @@ constructors:
             Value in the range [0,1], 1 meaning all data will sampled and 0 all
             Tracing data will be sampled out.
 methods:
-  - name: shouldSample(Context, string, string, SpanKind, Attributes, Link[])
+  - name: >-
+      shouldSample<T>(Context, string, string, SpanKind, Record<string, T>,
+      Link[])
     uid: >-
       @azure/monitor-opentelemetry-exporter.ApplicationInsightsSampler.shouldSample
     package: '@azure/monitor-opentelemetry-exporter'
@@ -40,9 +42,9 @@ methods:
     isDeprecated: false
     syntax:
       content: >-
-        function shouldSample(context: Context, traceId: string, spanName:
-        string, spanKind: SpanKind, attributes: Attributes, links: Link[]):
-        SamplingResult
+        function shouldSample<T>(context: Context, traceId: string, spanName:
+        string, spanKind: SpanKind, attributes: Record<string, T>, links:
+        Link[]): SamplingResult & { attributes: Record<string, T | number> }
       parameters:
         - id: context
           type: Context
@@ -60,7 +62,7 @@ methods:
           type: SpanKind
           description: Kind of the span to be created.
         - id: attributes
-          type: Attributes
+          type: Record&lt;string, T&gt;
           description: Initial set of SpanAttributes for the Span being constructed.
         - id: links
           type: Link[]
@@ -68,8 +70,10 @@ methods:
             Collection of links that will be associated with the Span to
                 be created. Typically useful for batch operations.
       return:
-        description: a <xref:SamplingResult>.
-        type: SamplingResult
+        description: >-
+          a <xref:SamplingResult> with the supplied attribute value types
+          widened to include the numeric sample rate.
+        type: 'SamplingResult & { attributes: Record&lt;string, T | number&gt; }'
   - name: toString()
     uid: '@azure/monitor-opentelemetry-exporter.ApplicationInsightsSampler.toString'
     package: '@azure/monitor-opentelemetry-exporter'

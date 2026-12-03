@@ -43,6 +43,43 @@ constructors:
           type: <xref uid="@azure/web-pubsub-client.WebPubSubClientOptions" />
           description: The client options
 methods:
+  - name: clearGroupState(string, ClearGroupStateOptions)
+    uid: '@azure/web-pubsub-client.WebPubSubClient.clearGroupState'
+    package: '@azure/web-pubsub-client'
+    summary: Clears this connection's state in the specified group.
+    remarks: ''
+    isDeprecated: false
+    syntax:
+      content: >-
+        function clearGroupState(groupName: string, options?:
+        ClearGroupStateOptions): Promise<WebPubSubResult>
+      parameters:
+        - id: groupName
+          type: string
+          description: The group name
+        - id: options
+          type: <xref uid="@azure/web-pubsub-client.ClearGroupStateOptions" />
+          description: The clear group state options
+      return:
+        description: ''
+        type: Promise&lt;<xref uid="@azure/web-pubsub-client.WebPubSubResult" />&gt;
+  - name: getGroupState(string)
+    uid: '@azure/web-pubsub-client.WebPubSubClient.getGroupState'
+    package: '@azure/web-pubsub-client'
+    summary: >-
+      Returns this connection's own locally tracked group state for the
+      specified group. The client must be joined to this group.
+    remarks: ''
+    isDeprecated: false
+    syntax:
+      content: 'function getGroupState(groupName: string): GroupState | undefined'
+      parameters:
+        - id: groupName
+          type: string
+          description: The group name
+      return:
+        description: ''
+        type: <xref uid="@azure/web-pubsub-client.GroupState" /> | undefined
   - name: >-
       invokeEvent(string, JSONTypes | ArrayBuffer, WebPubSubDataType,
       InvokeEventOptions)
@@ -114,6 +151,23 @@ methods:
       return:
         description: ''
         type: Promise&lt;<xref uid="@azure/web-pubsub-client.WebPubSubResult" />&gt;
+  - name: listGroupStates(string)
+    uid: '@azure/web-pubsub-client.WebPubSubClient.listGroupStates'
+    package: '@azure/web-pubsub-client'
+    summary: |-
+      Returns all cached group state records for the specified group.
+      The client must be subscribed to group state changes for this group.
+    remarks: ''
+    isDeprecated: false
+    syntax:
+      content: 'function listGroupStates(groupName: string): readonly GroupStateRecord[]'
+      parameters:
+        - id: groupName
+          type: string
+          description: The group name
+      return:
+        description: ''
+        type: readonly GroupStateRecord[]
   - name: 'off("connected", (e: OnConnectedArgs) => void)'
     uid: '@azure/web-pubsub-client.WebPubSubClient.off'
     package: '@azure/web-pubsub-client'
@@ -130,7 +184,7 @@ methods:
           type: '(e: OnConnectedArgs) =&gt; void'
           description: The handler
   - name: 'off("disconnected", (e: OnDisconnectedArgs) => void)'
-    uid: '@azure/web-pubsub-client.WebPubSubClient.off_1'
+    uid: '@azure/web-pubsub-client.WebPubSubClient.off_3'
     package: '@azure/web-pubsub-client'
     summary: Remove handler for disconnected event
     remarks: ''
@@ -147,7 +201,7 @@ methods:
           type: '(e: OnDisconnectedArgs) =&gt; void'
           description: The handler
   - name: 'off("group-message", (e: OnGroupDataMessageArgs) => void)'
-    uid: '@azure/web-pubsub-client.WebPubSubClient.off_4'
+    uid: '@azure/web-pubsub-client.WebPubSubClient.off_6'
     package: '@azure/web-pubsub-client'
     summary: Remove handler for group message
     remarks: ''
@@ -163,8 +217,57 @@ methods:
         - id: listener
           type: '(e: OnGroupDataMessageArgs) =&gt; void'
           description: The handler
+  - name: 'off("group-states-changed", (e: OnGroupStatesChangedArgs) => void)'
+    uid: '@azure/web-pubsub-client.WebPubSubClient.off_8'
+    package: '@azure/web-pubsub-client'
+    summary: Remove handler for group state changes.
+    remarks: ''
+    isDeprecated: false
+    syntax:
+      content: >-
+        function off(event: "group-states-changed", listener: (e:
+        OnGroupStatesChangedArgs) => void)
+      parameters:
+        - id: event
+          type: '"group-states-changed"'
+          description: The event name
+        - id: listener
+          type: '(e: OnGroupStatesChangedArgs) =&gt; void'
+          description: The handler
+  - name: 'off("recovered", (e: OnRecoveredArgs) => void)'
+    uid: '@azure/web-pubsub-client.WebPubSubClient.off_2'
+    package: '@azure/web-pubsub-client'
+    summary: Remove a handler for the recovered event.
+    remarks: ''
+    isDeprecated: false
+    syntax:
+      content: 'function off(event: "recovered", listener: (e: OnRecoveredArgs) => void)'
+      parameters:
+        - id: event
+          type: '"recovered"'
+          description: The event name
+        - id: listener
+          type: '(e: OnRecoveredArgs) =&gt; void'
+          description: The handler
+  - name: 'off("recovering", (e: OnRecoveringArgs) => void)'
+    uid: '@azure/web-pubsub-client.WebPubSubClient.off_1'
+    package: '@azure/web-pubsub-client'
+    summary: Remove a handler for the recovering event.
+    remarks: ''
+    isDeprecated: false
+    syntax:
+      content: >-
+        function off(event: "recovering", listener: (e: OnRecoveringArgs) =>
+        void)
+      parameters:
+        - id: event
+          type: '"recovering"'
+          description: The event name
+        - id: listener
+          type: '(e: OnRecoveringArgs) =&gt; void'
+          description: The handler
   - name: 'off("rejoin-group-failed", (e: OnRejoinGroupFailedArgs) => void)'
-    uid: '@azure/web-pubsub-client.WebPubSubClient.off_5'
+    uid: '@azure/web-pubsub-client.WebPubSubClient.off_7'
     package: '@azure/web-pubsub-client'
     summary: Remove handler for rejoining group failed
     remarks: ''
@@ -181,7 +284,7 @@ methods:
           type: '(e: OnRejoinGroupFailedArgs) =&gt; void'
           description: The handler
   - name: 'off("server-message", (e: OnServerDataMessageArgs) => void)'
-    uid: '@azure/web-pubsub-client.WebPubSubClient.off_3'
+    uid: '@azure/web-pubsub-client.WebPubSubClient.off_5'
     package: '@azure/web-pubsub-client'
     summary: Remove handler for server message
     remarks: ''
@@ -198,7 +301,7 @@ methods:
           type: '(e: OnServerDataMessageArgs) =&gt; void'
           description: The handler
   - name: 'off("stopped", (e: OnStoppedArgs) => void)'
-    uid: '@azure/web-pubsub-client.WebPubSubClient.off_2'
+    uid: '@azure/web-pubsub-client.WebPubSubClient.off_4'
     package: '@azure/web-pubsub-client'
     summary: Remove handler for stopped event
     remarks: ''
@@ -228,7 +331,7 @@ methods:
           type: '(e: OnConnectedArgs) =&gt; void'
           description: The handler
   - name: 'on("disconnected", (e: OnDisconnectedArgs) => void)'
-    uid: '@azure/web-pubsub-client.WebPubSubClient.on_1'
+    uid: '@azure/web-pubsub-client.WebPubSubClient.on_3'
     package: '@azure/web-pubsub-client'
     summary: Add handler for disconnected event
     remarks: ''
@@ -245,7 +348,7 @@ methods:
           type: '(e: OnDisconnectedArgs) =&gt; void'
           description: The handler
   - name: 'on("group-message", (e: OnGroupDataMessageArgs) => void)'
-    uid: '@azure/web-pubsub-client.WebPubSubClient.on_4'
+    uid: '@azure/web-pubsub-client.WebPubSubClient.on_6'
     package: '@azure/web-pubsub-client'
     summary: Add handler for group messags
     remarks: ''
@@ -261,8 +364,59 @@ methods:
         - id: listener
           type: '(e: OnGroupDataMessageArgs) =&gt; void'
           description: The handler
+  - name: 'on("group-states-changed", (e: OnGroupStatesChangedArgs) => void)'
+    uid: '@azure/web-pubsub-client.WebPubSubClient.on_8'
+    package: '@azure/web-pubsub-client'
+    summary: Add handler for group state changes.
+    remarks: ''
+    isDeprecated: false
+    syntax:
+      content: >-
+        function on(event: "group-states-changed", listener: (e:
+        OnGroupStatesChangedArgs) => void)
+      parameters:
+        - id: event
+          type: '"group-states-changed"'
+          description: The event name
+        - id: listener
+          type: '(e: OnGroupStatesChangedArgs) =&gt; void'
+          description: The handler
+  - name: 'on("recovered", (e: OnRecoveredArgs) => void)'
+    uid: '@azure/web-pubsub-client.WebPubSubClient.on_2'
+    package: '@azure/web-pubsub-client'
+    summary: |-
+      Add a handler invoked when the active recovery socket opens for the same
+      logical connection, not when retained message replay is complete.
+    remarks: ''
+    isDeprecated: false
+    syntax:
+      content: 'function on(event: "recovered", listener: (e: OnRecoveredArgs) => void)'
+      parameters:
+        - id: event
+          type: '"recovered"'
+          description: The event name
+        - id: listener
+          type: '(e: OnRecoveredArgs) =&gt; void'
+          description: The handler
+  - name: 'on("recovering", (e: OnRecoveringArgs) => void)'
+    uid: '@azure/web-pubsub-client.WebPubSubClient.on_1'
+    package: '@azure/web-pubsub-client'
+    summary: Add a handler invoked once before reliable recovery attempts begin.
+    remarks: ''
+    isDeprecated: false
+    syntax:
+      content: >-
+        function on(event: "recovering", listener: (e: OnRecoveringArgs) =>
+        void)
+      parameters:
+        - id: event
+          type: '"recovering"'
+          description: The event name
+        - id: listener
+          type: '(e: OnRecoveringArgs) =&gt; void'
+          description: The handler
   - name: 'on("rejoin-group-failed", (e: OnRejoinGroupFailedArgs) => void)'
-    uid: '@azure/web-pubsub-client.WebPubSubClient.on_5'
+    uid: '@azure/web-pubsub-client.WebPubSubClient.on_7'
     package: '@azure/web-pubsub-client'
     summary: Add handler for rejoining group failed
     remarks: ''
@@ -279,7 +433,7 @@ methods:
           type: '(e: OnRejoinGroupFailedArgs) =&gt; void'
           description: The handler
   - name: 'on("server-message", (e: OnServerDataMessageArgs) => void)'
-    uid: '@azure/web-pubsub-client.WebPubSubClient.on_3'
+    uid: '@azure/web-pubsub-client.WebPubSubClient.on_5'
     package: '@azure/web-pubsub-client'
     summary: Add handler for server messages
     remarks: ''
@@ -296,7 +450,7 @@ methods:
           type: '(e: OnServerDataMessageArgs) =&gt; void'
           description: The handler
   - name: 'on("stopped", (e: OnStoppedArgs) => void)'
-    uid: '@azure/web-pubsub-client.WebPubSubClient.on_2'
+    uid: '@azure/web-pubsub-client.WebPubSubClient.on_4'
     package: '@azure/web-pubsub-client'
     summary: Add handler for stopped event
     remarks: ''
@@ -414,6 +568,29 @@ methods:
       return:
         description: ''
         type: Promise&lt;<xref uid="@azure/web-pubsub-client.WebPubSubResult" />&gt;
+  - name: setGroupState(string, GroupState, SetGroupStateOptions)
+    uid: '@azure/web-pubsub-client.WebPubSubClient.setGroupState'
+    package: '@azure/web-pubsub-client'
+    summary: Sets this connection's state in the specified group.
+    remarks: ''
+    isDeprecated: false
+    syntax:
+      content: >-
+        function setGroupState(groupName: string, state: GroupState, options?:
+        SetGroupStateOptions): Promise<WebPubSubResult>
+      parameters:
+        - id: groupName
+          type: string
+          description: The group name
+        - id: state
+          type: <xref uid="@azure/web-pubsub-client.GroupState" />
+          description: The full state dictionary for this connection
+        - id: options
+          type: <xref uid="@azure/web-pubsub-client.SetGroupStateOptions" />
+          description: The set group state options
+      return:
+        description: ''
+        type: Promise&lt;<xref uid="@azure/web-pubsub-client.WebPubSubResult" />&gt;
   - name: start(StartOptions)
     uid: '@azure/web-pubsub-client.WebPubSubClient.start'
     package: '@azure/web-pubsub-client'
@@ -437,3 +614,45 @@ methods:
     isDeprecated: false
     syntax:
       content: function stop()
+  - name: subscribeGroupStates(string, SubscribeGroupStatesOptions)
+    uid: '@azure/web-pubsub-client.WebPubSubClient.subscribeGroupStates'
+    package: '@azure/web-pubsub-client'
+    summary: Subscribes to group state changes.
+    remarks: ''
+    isDeprecated: false
+    syntax:
+      content: >-
+        function subscribeGroupStates(groupName: string, options?:
+        SubscribeGroupStatesOptions): Promise<WebPubSubResult>
+      parameters:
+        - id: groupName
+          type: string
+          description: The group name
+        - id: options
+          type: <xref uid="@azure/web-pubsub-client.SubscribeGroupStatesOptions" />
+          description: The subscribe group states options
+      return:
+        description: ''
+        type: Promise&lt;<xref uid="@azure/web-pubsub-client.WebPubSubResult" />&gt;
+  - name: unsubscribeGroupStates(string, UnsubscribeGroupStatesOptions)
+    uid: '@azure/web-pubsub-client.WebPubSubClient.unsubscribeGroupStates'
+    package: '@azure/web-pubsub-client'
+    summary: Unsubscribes from group state changes.
+    remarks: ''
+    isDeprecated: false
+    syntax:
+      content: >-
+        function unsubscribeGroupStates(groupName: string, options?:
+        UnsubscribeGroupStatesOptions): Promise<WebPubSubResult>
+      parameters:
+        - id: groupName
+          type: string
+          description: The group name
+        - id: options
+          type: >-
+            <xref uid="@azure/web-pubsub-client.UnsubscribeGroupStatesOptions"
+            />
+          description: The unsubscribe group states options
+      return:
+        description: ''
+        type: Promise&lt;<xref uid="@azure/web-pubsub-client.WebPubSubResult" />&gt;

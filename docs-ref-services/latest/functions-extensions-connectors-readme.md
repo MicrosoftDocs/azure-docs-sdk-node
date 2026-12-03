@@ -5,7 +5,7 @@ keywords: Azure, javascript, SDK, API, @azure/functions-extensions-connectors, c
 ms.date: 12/02/2026
 ms.topic: reference
 ms.devlang: javascript
-ms.service: connector-namespace
+ms.service: azure-functions
 ---
 # Azure Functions Connectors extension for JavaScript - version 1.0.0
 

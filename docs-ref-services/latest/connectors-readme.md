@@ -1,24 +1,24 @@
 ---
-title: Azure Connectors SDK for JavaScript
-description: Use the Azure Connectors SDK for JavaScript to work with Azure managed connector actions and triggers through Connector Namespace from Node.js apps.
-keywords: Azure, javascript, SDK, API, @azure/connectors, connector-namespace
+title: Azure Connectors SDK for TypeScript and JavaScript
+description: Use the Azure Connectors SDK for TypeScript and JavaScript to work with connector actions and triggers through Connector Namespace in Node.js apps.
+keywords: Azure, typescript, javascript, SDK, API, @azure/connectors, connector-namespace
 ms.date: 12/02/2026
 ms.topic: reference
 ms.devlang: javascript
 ms.service: connector-namespace
 ---
-# Azure Connectors SDK for JavaScript - version 1.0.0
+# Azure Connectors SDK for TypeScript and JavaScript - version 1.0.0
 
 The Azure Connectors SDK provides strongly typed TypeScript and JavaScript clients for [Azure managed connectors](/connectors/connector-reference/), such as Office 365 Outlook, SharePoint Online, Microsoft Teams and many more. Use it to work with connector actions and triggers through [Connector Namespace](/azure/connector-namespace/connector-namespace-overview) from any Node.js app.
 
-For triggers in Azure Functions, use the [Azure Functions Connectors extension for JavaScript](functions-extensions-connectors-readme.md), which builds on this SDK and provides typed bindings and payload normalization.
+For triggers in Azure Functions, use the [Azure Functions Connectors extension for TypeScript and JavaScript](functions-extensions-connectors-readme.md), which builds on this SDK and provides typed bindings and payload normalization.
 
 Key links:
 
 - [Source code](https://github.com/Azure/Connectors-NodeJS-SDK)
 - [Package (npm)](https://www.npmjs.com/package/@azure/connectors)
 - [API reference documentation](/javascript/api/@azure/connectors/)
-- [Azure Functions samples](https://github.com/Azure-Samples/functions-connectors-typescript)
+- [Azure Functions TypeScript samples](https://github.com/Azure-Samples/functions-connectors-typescript)
 
 ## Getting started
 
@@ -40,7 +40,7 @@ npm install @azure/connectors @azure/identity
 - **Authentication**: Clients accept any `TokenCredential`, such as `ManagedIdentityCredential` from `@azure/identity`.
 - **Errors**: Failed connector operations throw `ConnectorError`, which includes the status code and response body.
 
-## Example
+## TypeScript example
 
 Send an email with the Office 365 Outlook connector:
 
@@ -56,7 +56,7 @@ const client = new Office365Client(
 await client.sendEmail({
     To: "recipient@example.com",
     Subject: "Hello from Azure Connectors",
-    Body: "<p>Sent with the Azure Connectors SDK for JavaScript.</p>",
+    Body: "<p>Sent with the Azure Connectors SDK.</p>",
 });
 ```
 
@@ -64,5 +64,5 @@ await client.sendEmail({
 
 - [What is Connector Namespace?](/azure/connector-namespace/connector-namespace-overview)
 - [Use managed connectors in Azure Functions](/azure/azure-functions/functions-connectors-overview)
-- [Azure Functions Connectors extension for JavaScript](functions-extensions-connectors-readme.md)
+- [Azure Functions Connectors extension for TypeScript and JavaScript](functions-extensions-connectors-readme.md)
 - [Package README](https://github.com/Azure/Connectors-NodeJS-SDK#readme) for authentication options, configuration, and troubleshooting

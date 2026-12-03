@@ -1,22 +1,22 @@
 ---
-title: Azure Functions Connectors extension for JavaScript
-description: Use the Azure Functions Connectors extension for JavaScript to handle strongly typed connector triggers in Azure Functions apps written in JavaScript or TypeScript.
-keywords: Azure, javascript, SDK, API, @azure/functions-extensions-connectors, connector-namespace
+title: Azure Functions Connectors extension for TypeScript and JavaScript
+description: Use the Azure Functions Connectors extension for TypeScript and JavaScript to handle strongly typed connector triggers in Azure Functions apps.
+keywords: Azure, typescript, javascript, SDK, API, @azure/functions-extensions-connectors, connector-namespace
 ms.date: 12/02/2026
 ms.topic: reference
 ms.devlang: javascript
 ms.service: azure-functions
 ---
-# Azure Functions Connectors extension for JavaScript - version 1.0.0
+# Azure Functions Connectors extension for TypeScript and JavaScript - version 1.0.0
 
-The Azure Functions Connectors extension provides strongly typed connector triggers for Azure Functions apps written in JavaScript or TypeScript. It normalizes connector trigger payloads and adds connector-specific context types for Office 365, SharePoint Online, Microsoft Teams, and other connectors.
+The Azure Functions Connectors extension provides strongly typed connector triggers for Azure Functions apps written in TypeScript or JavaScript. It normalizes connector trigger payloads and adds connector-specific context types for Office 365, SharePoint Online, Microsoft Teams, and other connectors.
 
 Key links:
 
 - [Source code](https://github.com/Azure/azure-functions-nodejs-extensions/tree/main/azure-functions-nodejs-extensions-connectors)
 - [Package (npm)](https://www.npmjs.com/package/@azure/functions-extensions-connectors)
 - [API reference documentation](/javascript/api/@azure/functions-extensions-connectors/)
-- [Samples](https://github.com/Azure-Samples/functions-connectors-typescript)
+- [TypeScript samples](https://github.com/Azure-Samples/functions-connectors-typescript)
 
 ## Getting started
 
@@ -39,7 +39,7 @@ npm install @azure/functions-extensions-connectors @azure/connectors @azure/func
 - **Generic trigger**: Use `connectorTrigger()` for connectors that don't have a named registration.
 - **Delivery**: Triggers support webhook delivery by default, and polling and batching through the `@azure/functions` trigger options.
 
-## Example
+## TypeScript example
 
 Handle new Office 365 Outlook email:
 
@@ -60,5 +60,5 @@ connectors.office365.onNewEmail("OnNewEmail", {
 - [Connector extension for Azure Functions overview](/azure/azure-functions/functions-bindings-connector)
 - [Connector trigger for Azure Functions](/azure/azure-functions/functions-bindings-connector-trigger?pivots=programming-language-typescript)
 - [Use managed connectors in Azure Functions](/azure/azure-functions/functions-connectors-overview)
-- [Azure Connectors SDK for JavaScript](connectors-readme.md)
+- [Azure Connectors SDK for TypeScript and JavaScript](connectors-readme.md)
 - [Package README](https://github.com/Azure/azure-functions-nodejs-extensions/tree/main/azure-functions-nodejs-extensions-connectors#readme) for all supported triggers and options

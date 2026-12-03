@@ -1,10 +1,10 @@
 ---
 title: Azure Connectors SDK for JavaScript
-keywords: Azure, javascript, SDK, API, @azure/connectors, connectornamespace
+keywords: Azure, javascript, SDK, API, @azure/connectors, connector-namespace
 ms.date: 12/02/2026
 ms.topic: reference
 ms.devlang: javascript
-ms.service: connectornamespace
+ms.service: connector-namespace
 ---
 # Azure Connectors SDK for JavaScript - version 1.0.0
 
@@ -16,8 +16,11 @@ Key links:
 
 - [Source code](https://github.com/Azure/Connectors-NodeJS-SDK)
 - [Package (npm)](https://www.npmjs.com/package/@azure/connectors)
-- [API reference documentation](/javascript/api/@azure/connectors/?view=azure-node-preview)
+- [API reference documentation (0.4.0-preview)](/javascript/api/@azure/connectors/?view=azure-node-preview)
 - [Samples](https://github.com/Azure/Connectors-NodeJS-SDK/tree/main/samples)
+
+> [!NOTE]
+> This overview describes version 1.0.0. The linked API reference documentation currently covers the earlier 0.4.0-preview release, so some names and signatures differ from 1.0.0. For the 1.0.0 API surface, see the [source code](https://github.com/Azure/Connectors-NodeJS-SDK) and the [naming migration guide](https://github.com/Azure/Connectors-NodeJS-SDK/blob/main/docs/naming-migration.md).
 
 ## Why use this SDK?
 

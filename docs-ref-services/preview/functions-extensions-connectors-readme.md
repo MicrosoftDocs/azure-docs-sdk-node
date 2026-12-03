@@ -1,10 +1,10 @@
 ---
 title: Azure Functions Connectors extension for JavaScript
-keywords: Azure, javascript, SDK, API, @azure/functions-extensions-connectors, functions
+keywords: Azure, javascript, SDK, API, @azure/functions-extensions-connectors, connector-namespace
 ms.date: 12/02/2026
 ms.topic: reference
 ms.devlang: javascript
-ms.service: functions
+ms.service: connector-namespace
 ---
 # Azure Functions Connectors extension for JavaScript - version 1.0.0
 
@@ -14,8 +14,11 @@ Key links:
 
 - [Source code](https://github.com/Azure/azure-functions-nodejs-extensions/tree/main/azure-functions-nodejs-extensions-connectors)
 - [Package (npm)](https://www.npmjs.com/package/@azure/functions-extensions-connectors)
-- [API reference documentation](/javascript/api/@azure/functions-extensions-connectors/?view=azure-node-preview)
+- [API reference documentation (0.2.0-preview)](/javascript/api/@azure/functions-extensions-connectors/?view=azure-node-preview)
 - [Sample](https://github.com/Azure/azure-functions-nodejs-extensions/tree/main/azure-functions-nodejs-extensions-connectors/samples/connectorTriggerSample)
+
+> [!NOTE]
+> This overview describes version 1.0.0. The linked API reference documentation currently covers the earlier 0.2.0-preview release, so some names and signatures differ from 1.0.0. For the 1.0.0 API surface, see the [source code](https://github.com/Azure/azure-functions-nodejs-extensions/tree/main/azure-functions-nodejs-extensions-connectors).
 
 ## Getting started
 
@@ -184,7 +187,7 @@ Polling batches such as `[{ body: event1 }, { body: event2 }]` are normalized in
 | `extraOutputs` | `FunctionOutput[]` | Optional extra output bindings |
 | `return` | `FunctionOutput` | Optional return output binding |
 
-Connector SDK item types and `*TriggerPayload` aliases from `@azure/connectors` are re-exported under their original SDK names. For the full list of exported types, see the [API reference documentation](/javascript/api/@azure/functions-extensions-connectors/?view=azure-node-preview).
+Connector SDK item types and `*TriggerPayload` aliases from `@azure/connectors` are re-exported under their original SDK names. For the full list of 1.0.0 exported types, see the [package source](https://github.com/Azure/azure-functions-nodejs-extensions/tree/main/azure-functions-nodejs-extensions-connectors).
 
 ## Next steps
 

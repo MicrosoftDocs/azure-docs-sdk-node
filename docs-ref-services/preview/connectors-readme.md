@@ -50,34 +50,10 @@ npm install @azure/connectors
 
 ## Key concepts
 
-```text
-┌─────────────────────────────────────┐
-│  Your Azure Function / Node.js App  │
-│                                     │
-│  const client = new Office365Client │
-│  await client.sendEmail(...)        │
-└──────────────┬──────────────────────┘
-               │
-               ▼
-┌─────────────────────────────────────┐
-│   Generated Connector Clients       │
-│   (Office365, Teams, etc.)          │
-│                                     │
-│  • Typed async methods per action   │
-│  • Interface models from Swagger    │
-│  • JSDoc from connector metadata    │
-└──────────────┬──────────────────────┘
-               │ depends on
-               ▼
-┌─────────────────────────────────────┐
-│   Azure Connectors Node.js SDK      │
-│   @azure/connectors                 │
-│                                     │
-│  • Standard TokenCredential         │
-│  • ConnectorHttpClient pipeline     │
-│  • ConnectorClientBase              │
-└─────────────────────────────────────┘
-```
+The SDK has two layers:
+
+- **Generated connector clients**, such as `Office365Client`, provide typed async methods for each connector action, with models and documentation generated from the connector metadata. Your app or Azure Function calls these clients, for example `await client.sendEmail(...)`.
+- **Shared infrastructure** in `@azure/connectors` provides the `ConnectorClientBase` class, the `ConnectorHttpClient` pipeline, and authentication with a standard `TokenCredential`. The generated clients depend on it.
 
 Generated connector clients are imported from `@azure/connectors/generated/<Connector>Extensions`, for example `@azure/connectors/generated/Office365Extensions`. Shared infrastructure, such as `ConnectorError`, `ConnectorClientOptions`, and the compatibility token providers, is imported from `@azure/connectors`.
 

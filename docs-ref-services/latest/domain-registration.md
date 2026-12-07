@@ -1,7 +1,7 @@
 ---
 title: Azure Domain Registration SDK for JavaScript
 description: Reference for Azure Domain Registration SDK for JavaScript
-ms.date: 12/04/2026
+ms.date: 12/07/2026
 ms.topic: reference
 ms.devlang: javascript
 ms.service: domainregistration

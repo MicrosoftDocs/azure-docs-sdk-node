@@ -1,0 +1,11 @@
+---
+title: Azure Compute Bulk Actions SDK for JavaScript
+description: Reference for Azure Compute Bulk Actions SDK for JavaScript
+ms.date: 12/07/2026
+ms.topic: reference
+ms.devlang: javascript
+ms.service: computebulkactions
+---
+# Azure Compute Bulk Actions SDK for JavaScript - latest
+## Packages - latest
+[!INCLUDE [packages](compute-bulk-actions-index.md)]

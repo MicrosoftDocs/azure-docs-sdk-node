@@ -1,10 +1,10 @@
 ---
 title: Azure Functions SDK for JavaScript
 description: Reference for Azure Functions SDK for JavaScript
-ms.date: 12/07/2026
+ms.date: 12/08/2026
 ms.topic: reference
 ms.devlang: javascript
-ms.service: functions
+ms.service: azure-functions
 ---
 # Azure Functions SDK for JavaScript - preview
 ## Packages - preview

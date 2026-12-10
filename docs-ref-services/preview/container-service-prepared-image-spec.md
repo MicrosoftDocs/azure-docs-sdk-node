@@ -1,7 +1,7 @@
 ---
 title: Azure Container Service Prepared Image Spec SDK for JavaScript
 description: Reference for Azure Container Service Prepared Image Spec SDK for JavaScript
-ms.date: 12/09/2026
+ms.date: 12/10/2026
 ms.topic: reference
 ms.devlang: javascript
 ms.service: containerservicepreparedimagespec

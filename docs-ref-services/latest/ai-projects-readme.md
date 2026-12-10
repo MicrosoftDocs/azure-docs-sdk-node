@@ -1,12 +1,12 @@
 ---
 title: Azure AI Projects client library for JavaScript
 keywords: Azure, javascript, SDK, API, @azure/ai-projects, ai
-ms.date: 11/12/2026
+ms.date: 12/10/2026
 ms.topic: reference
 ms.devlang: javascript
 ms.service: ai
 ---
-# Azure AI Projects client library for JavaScript - version 2.11.0 
+# Azure AI Projects client library for JavaScript - version 2.12.0 
 
 
 The AI Projects client library is part of the Microsoft Foundry SDK, and provides easy access to
@@ -36,7 +36,7 @@ resources in your Microsoft Foundry Project. Use it to:
 - **Get an OpenAI client** using the `.getOpenAIClient.` method to run Responses, Conversations, Evals and FineTuning operations with your Agent.
 
 * **Manage hosted agent sessions and files** using the `.agents` operations on a deployment that supports sessions.
-* **Manage skills (preview)** for reusable agent capabilities, using the `.beta.skills` operations.
+* **Manage skills** for reusable agent capabilities, using the `.skills` operations.
 * **Manage toolboxes** for grouping tools into reusable collections, using the `.toolboxes` operations.
 * **Manage memory stores (preview)** for Agent conversations, using the `.beta.memoryStores` operations.
 * **Manage routines (preview)** for scheduling and dispatching automated workflows, using the `.beta.routines` operations.
@@ -54,10 +54,10 @@ resources in your Microsoft Foundry Project. Use it to:
 The client library uses version `v1` of the Microsoft Foundry [data plane REST APIs](https://aka.ms/azsdk/azure-ai-projects-v2/api-reference-v1).
 
 [Product documentation](https://aka.ms/azsdk/azure-ai-projects-v2/product-doc)
-| [Samples](https://github.com/Azure/azure-sdk-for-js/tree/@azure/ai-projects_2.11.0/sdk/ai/ai-projects/samples)
+| [Samples](https://github.com/Azure/azure-sdk-for-js/tree/@azure/ai-projects_2.12.0/sdk/ai/ai-projects/samples)
 | [Package (npm)](https://www.npmjs.com/package/@azure/ai-projects)
 | [API reference documentation](https://learn.microsoft.com/javascript/api/overview/azure/ai-projects-readme?view=azure-node-latest)
-| [SDK source code](https://github.com/Azure/azure-sdk-for-js/tree/@azure/ai-projects_2.11.0/sdk/ai/ai-projects)
+| [SDK source code](https://github.com/Azure/azure-sdk-for-js/tree/@azure/ai-projects_2.12.0/sdk/ai/ai-projects)
 
 ## Table of contents
 
@@ -84,7 +84,7 @@ The client library uses version `v1` of the Microsoft Foundry [data plane REST A
   - [Indexes operations](#indexes-operations)
   - [fine-tuning operations](#fine-tuning-operations)
   - [Agent session operations](#agent-session-operations)
-  - [Skills operations (preview)](#skills-operations-preview)
+  - [Skills operations](#skills-operations)
   - [Toolboxes operations (preview)](#toolboxes-operations-preview)
 - [Tracing](#tracing)
   - [Experimental feature gate](#experimental-feature-gate)
@@ -156,7 +156,7 @@ for await (const rule of project.evaluationRules.list()) {
 }
 ```
 
-Preview operation groups include `.beta.voiceAgents`, `.beta.skills`, `.beta.memoryStores`, `.beta.routines`, `.beta.models`, `.beta.evaluationTaxonomies`, `.beta.evaluators`, `.beta.insights`, `.beta.schedules`, and `.beta.redTeams`. Voice Agents have both GA and preview features; see [Voice Agent operations](#voice-agent-operations) for their opt-in requirements.
+Preview operation groups include `.beta.voiceAgents`, `.beta.memoryStores`, `.beta.routines`, `.beta.models`, `.beta.evaluationTaxonomies`, `.beta.evaluators`, `.beta.insights`, `.beta.schedules`, and `.beta.redTeams`. Voice Agents have both GA and preview features; see [Voice Agent operations](#voice-agent-operations) for their opt-in requirements.
 
 Use `.agentInsightMonitors` to list the monitors that analyze your agents:
 
@@ -328,7 +328,7 @@ To keep conversations, set `store: true` on the agent or on `connect()`, then us
 `project.voiceAgents.conversations` to read Realtime conversations. Connecting to a disabled agent
 fails with `409 Conflict` and error code `agent_disabled`.
 
-The [inline-handoff sample](https://github.com/Azure/azure-sdk-for-js/blob/@azure/ai-projects_2.11.0/sdk/ai/ai-projects/samples-dev/agents/agentVoiceHandoff.ts)
+The [inline-handoff sample](https://github.com/Azure/azure-sdk-for-js/blob/@azure/ai-projects_2.12.0/sdk/ai/ai-projects/samples-dev/agents/agentVoiceHandoff.ts)
 shows the explicit opt-in for a Realtime agent that uses preview configuration:
 
 ```ts snippet:ReadmeSampleVoiceAgentPreviewOptIn
@@ -348,14 +348,14 @@ Choose a complete sample for the task you want:
 
 | Task                                                    | Node.js sample                                                                                                                                         |
 | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Create and read an agent definition                     | [Configure a voice agent](https://github.com/Azure/azure-sdk-for-js/blob/@azure/ai-projects_2.11.0/sdk/ai/ai-projects/samples-dev/agents/agentVoice.ts)                     |
-| Generate an agent from a goal                           | [Generate a voice agent](https://github.com/Azure/azure-sdk-for-js/blob/@azure/ai-projects_2.11.0/sdk/ai/ai-projects/samples-dev/agents/agentGenerateVoice.ts)              |
-| Send speech and save the audio reply                    | [Realtime audio](https://github.com/Azure/azure-sdk-for-js/blob/@azure/ai-projects_2.11.0/sdk/ai/ai-projects/samples-dev/agents/agentVoiceRealtimeAudio.ts)                 |
-| Send text and handle a function call                    | [Realtime text and tools](https://github.com/Azure/azure-sdk-for-js/blob/@azure/ai-projects_2.11.0/sdk/ai/ai-projects/samples-dev/agents/agentVoiceRealtimeTextAndTools.ts) |
-| Inspect bindings and call history without placing calls | [Telephony](https://github.com/Azure/azure-sdk-for-js/blob/@azure/ai-projects_2.11.0/sdk/ai/ai-projects/samples-dev/agents/agentTelephony.ts)                               |
-| Route a turn to an inline specialist (preview)          | [Inline handoff](https://github.com/Azure/azure-sdk-for-js/blob/@azure/ai-projects_2.11.0/sdk/ai/ai-projects/samples-dev/agents/agentVoiceHandoff.ts)                       |
-| Inspect Realtime (GA) or Live (preview) recordings      | [Conversation recordings](https://github.com/Azure/azure-sdk-for-js/blob/@azure/ai-projects_2.11.0/sdk/ai/ai-projects/samples-dev/agents/agentVoiceConversations.ts)        |
-| Inspect preview campaigns and GA outbound call jobs     | [Read-only campaigns](https://github.com/Azure/azure-sdk-for-js/blob/@azure/ai-projects_2.11.0/sdk/ai/ai-projects/samples-dev/agents/agentVoiceCampaigns.ts)                |
+| Create and read an agent definition                     | [Configure a voice agent](https://github.com/Azure/azure-sdk-for-js/blob/@azure/ai-projects_2.12.0/sdk/ai/ai-projects/samples-dev/agents/agentVoice.ts)                     |
+| Generate an agent from a goal                           | [Generate a voice agent](https://github.com/Azure/azure-sdk-for-js/blob/@azure/ai-projects_2.12.0/sdk/ai/ai-projects/samples-dev/agents/agentGenerateVoice.ts)              |
+| Send speech and save the audio reply                    | [Realtime audio](https://github.com/Azure/azure-sdk-for-js/blob/@azure/ai-projects_2.12.0/sdk/ai/ai-projects/samples-dev/agents/agentVoiceRealtimeAudio.ts)                 |
+| Send text and handle a function call                    | [Realtime text and tools](https://github.com/Azure/azure-sdk-for-js/blob/@azure/ai-projects_2.12.0/sdk/ai/ai-projects/samples-dev/agents/agentVoiceRealtimeTextAndTools.ts) |
+| Inspect bindings and call history without placing calls | [Telephony](https://github.com/Azure/azure-sdk-for-js/blob/@azure/ai-projects_2.12.0/sdk/ai/ai-projects/samples-dev/agents/agentTelephony.ts)                               |
+| Route a turn to an inline specialist (preview)          | [Inline handoff](https://github.com/Azure/azure-sdk-for-js/blob/@azure/ai-projects_2.12.0/sdk/ai/ai-projects/samples-dev/agents/agentVoiceHandoff.ts)                       |
+| Inspect Realtime (GA) or Live (preview) recordings      | [Conversation recordings](https://github.com/Azure/azure-sdk-for-js/blob/@azure/ai-projects_2.12.0/sdk/ai/ai-projects/samples-dev/agents/agentVoiceConversations.ts)        |
+| Inspect preview campaigns and GA outbound call jobs     | [Read-only campaigns](https://github.com/Azure/azure-sdk-for-js/blob/@azure/ai-projects_2.12.0/sdk/ai/ai-projects/samples-dev/agents/agentVoiceCampaigns.ts)                |
 
 The preview handoff sample opts in when creating the definition and connecting.
 It creates two inline Realtime specialists, observes the correlated
@@ -376,7 +376,7 @@ families. Set `FOUNDRY_AGENT_NAME` and choose `FOUNDRY_VOICE_CONVERSATION_PROTOC
 or `live`. Realtime uses the GA `project.voiceAgents.conversations` client without a
 preview header; Live uses `project.beta.voiceAgents.liveConversations` with the required
 preview header. It reads one page and can select an exact conversation or item using the
-variables documented in [sample.env](https://github.com/Azure/azure-sdk-for-js/blob/@azure/ai-projects_2.11.0/sdk/ai/ai-projects/sample.env). Use IDs returned by the REST
+variables documented in [sample.env](https://github.com/Azure/azure-sdk-for-js/blob/@azure/ai-projects_2.12.0/sdk/ai/ai-projects/sample.env). Use IDs returned by the REST
 collections, not the native Realtime WebSocket item or response IDs. Create the
 recording first by connecting with
 `store: true` and finalize the session before downloading audio. The sample never
@@ -493,8 +493,8 @@ read the reply.
 ```ts snippet:ReadmeSampleVoiceAgentLive
 import {
   AIProjectClient,
-  LiveServerEventLiveInstructionsAppended,
-  LiveServerEventLiveErrorEvent,
+  type LiveServerEventLiveInstructionsAppended,
+  type LiveServerEventLiveErrorEvent,
 } from "@azure/ai-projects";
 import { DefaultAzureCredential } from "@azure/identity";
 
@@ -541,14 +541,14 @@ try {
 
 Set `FOUNDRY_PROJECT_ENDPOINT` and `FOUNDRY_LIVE_MODEL` in `.env`.
 Use a **deployment name**, not a model catalog ID. The function sample also needs
-`FOUNDRY_LIVE_BACKEND_MODEL`. See [sample.env](https://github.com/Azure/azure-sdk-for-js/blob/@azure/ai-projects_2.11.0/sdk/ai/ai-projects/sample.env)
+`FOUNDRY_LIVE_BACKEND_MODEL`. See [sample.env](https://github.com/Azure/azure-sdk-for-js/blob/@azure/ai-projects_2.12.0/sdk/ai/ai-projects/sample.env)
 for these settings and optional audio file paths.
 
 | Task                                                    | Node.js sample                                                                                                                                    |
 | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Send a greeting and print the spoken reply as text      | [GPT Live text](https://github.com/Azure/azure-sdk-for-js/blob/@azure/ai-projects_2.11.0/sdk/ai/ai-projects/samples-dev/agents/agentVoiceLiveText.ts)                  |
-| Send a speech file and save the audio reply             | [GPT Live audio](https://github.com/Azure/azure-sdk-for-js/blob/@azure/ai-projects_2.11.0/sdk/ai/ai-projects/samples-dev/agents/agentVoiceLiveAudio.ts)                |
-| Run a local function and let the agent speak the result | [GPT Live function calling](https://github.com/Azure/azure-sdk-for-js/blob/@azure/ai-projects_2.11.0/sdk/ai/ai-projects/samples-dev/agents/agentVoiceLiveFunctions.ts) |
+| Send a greeting and print the spoken reply as text      | [GPT Live text](https://github.com/Azure/azure-sdk-for-js/blob/@azure/ai-projects_2.12.0/sdk/ai/ai-projects/samples-dev/agents/agentVoiceLiveText.ts)                  |
+| Send a speech file and save the audio reply             | [GPT Live audio](https://github.com/Azure/azure-sdk-for-js/blob/@azure/ai-projects_2.12.0/sdk/ai/ai-projects/samples-dev/agents/agentVoiceLiveAudio.ts)                |
+| Run a local function and let the agent speak the result | [GPT Live function calling](https://github.com/Azure/azure-sdk-for-js/blob/@azure/ai-projects_2.12.0/sdk/ai/ai-projects/samples-dev/agents/agentVoiceLiveFunctions.ts) |
 
 From a built SDK checkout, run a sample with Node.js 22.18 or later:
 
@@ -620,7 +620,10 @@ With Responses delegation, backend events arrive inside `response.event`. Use
 `sendResponseItem()` to add a user message and `requestResponse()` to ask for a reply.
 For a function call, wait for the calling backend response to finish, then use
 `sendToolOutput()` to return the result and request continuation. These methods require
-Responses delegation. For client-handled delegation, use `appendThinking()` or
+Responses or Foundry-managed agent delegation. With Foundry-managed agent delegation, the
+managed agent's events also arrive inside `response.event`; Foundry uses function results
+to continue the agent's pending calls, and a user message followed by `requestResponse()`
+starts a typed run of the agent. For client-handled delegation, use `appendThinking()` or
 `appendCommentary()` and pass the delegation ID as `delegationId`.
 
 Decision context items support user messages, function calls and results, and
@@ -633,7 +636,7 @@ connection or send operation, not speech already being generated. To store Live
 conversations, enable `store` and use `project.beta.voiceAgents.liveConversations`;
 the service deployment must support persistence. Set `liveOptions` on `AIProjectClient`
 to change connection, session-start, and close timeouts.
-Use the [stored-conversation sample](https://github.com/Azure/azure-sdk-for-js/blob/@azure/ai-projects_2.11.0/sdk/ai/ai-projects/samples-dev/agents/agentVoiceConversations.ts)
+Use the [stored-conversation sample](https://github.com/Azure/azure-sdk-for-js/blob/@azure/ai-projects_2.12.0/sdk/ai/ai-projects/samples-dev/agents/agentVoiceConversations.ts)
 with `FOUNDRY_VOICE_CONVERSATION_PROTOCOL=live` to inspect persisted items or download their WAV audio.
 
 #### Browser authentication
@@ -675,7 +678,7 @@ const response = await openAIClient.responses.create({
 console.log(`Response output: ${response.output_text}`);
 ```
 
-See the full sample code in [agentCodeInterpreter.ts](https://github.com/Azure/azure-sdk-for-js/blob/@azure/ai-projects_2.11.0/sdk/ai/ai-projects/samples-dev/agents/agentCodeInterpreter.ts).
+See the full sample code in [agentCodeInterpreter.ts](https://github.com/Azure/azure-sdk-for-js/blob/@azure/ai-projects_2.12.0/sdk/ai/ai-projects/samples-dev/agents/agentCodeInterpreter.ts).
 
 **File Search**
 
@@ -718,7 +721,7 @@ const agent = await project.agents.createVersion("StreamingFileSearchAgent", {
 console.log(`Agent created (id: ${agent.id}, name: ${agent.name}, version: ${agent.version})`);
 ```
 
-See the full sample code in [agentFileSearchStream.ts](https://github.com/Azure/azure-sdk-for-js/blob/@azure/ai-projects_2.11.0/sdk/ai/ai-projects/samples-dev/agents/tools/agentFileSearchStream.ts).
+See the full sample code in [agentFileSearchStream.ts](https://github.com/Azure/azure-sdk-for-js/blob/@azure/ai-projects_2.12.0/sdk/ai/ai-projects/samples-dev/agents/tools/agentFileSearchStream.ts).
 
 **Image Generation**
 
@@ -825,7 +828,7 @@ const response = await openAIClient.responses.create(
 console.log(`Response: ${response.output_text}`);
 ```
 
-See the full sample code in [agentWebSearch.ts](https://github.com/Azure/azure-sdk-for-js/blob/@azure/ai-projects_2.11.0/sdk/ai/ai-projects/samples-dev/agents/tools/agentWebSearch.ts).
+See the full sample code in [agentWebSearch.ts](https://github.com/Azure/azure-sdk-for-js/blob/@azure/ai-projects_2.12.0/sdk/ai/ai-projects/samples-dev/agents/tools/agentWebSearch.ts).
 
 **Computer Use**
 
@@ -851,7 +854,7 @@ console.log(`Agent created (id: ${agent.id}, name: ${agent.name}, version: ${age
 
 _After calling `responses.create()`, process the response in an interaction loop. Handle `computer_call` output items and provide screenshots as `computer_call_output` with `computer_screenshot` type to continue the interaction._
 
-See the full sample code in [agentComputerUse.ts](https://github.com/Azure/azure-sdk-for-js/blob/@azure/ai-projects_2.11.0/sdk/ai/ai-projects/samples-dev/agents/tools/agentComputerUse.ts).
+See the full sample code in [agentComputerUse.ts](https://github.com/Azure/azure-sdk-for-js/blob/@azure/ai-projects_2.12.0/sdk/ai/ai-projects/samples-dev/agents/tools/agentComputerUse.ts).
 
 **Model Context Protocol (MCP)**
 
@@ -894,7 +897,7 @@ const response = await openAIClient.responses.create(
 
 _After calling `responses.create()`, check for `mcp_approval_request` items in the response output. Send back `McpApprovalResponse` with your approval decision to allow the agent to continue its work._
 
-See the full sample code in [agentMcp.ts](https://github.com/Azure/azure-sdk-for-js/blob/@azure/ai-projects_2.11.0/sdk/ai/ai-projects/samples-dev/agents/tools/agentMcp.ts).
+See the full sample code in [agentMcp.ts](https://github.com/Azure/azure-sdk-for-js/blob/@azure/ai-projects_2.12.0/sdk/ai/ai-projects/samples-dev/agents/tools/agentMcp.ts).
 
 **OpenAPI**
 
@@ -922,7 +925,7 @@ const agent = await project.agents.createVersion("MyOpenApiAgent", {
 console.log(`Agent created (id: ${agent.id}, name: ${agent.name}, version: ${agent.version})`);
 ```
 
-See the full sample code in [agentOpenApi.ts](https://github.com/Azure/azure-sdk-for-js/blob/@azure/ai-projects_2.11.0/sdk/ai/ai-projects/samples-dev/agents/tools/agentOpenApi.ts).
+See the full sample code in [agentOpenApi.ts](https://github.com/Azure/azure-sdk-for-js/blob/@azure/ai-projects_2.12.0/sdk/ai/ai-projects/samples-dev/agents/tools/agentOpenApi.ts).
 
 **Function Tool**
 
@@ -962,7 +965,7 @@ console.log(`Agent created (id: ${agent.id}, name: ${agent.name}, version: ${age
 
 _After calling `responses.create()`, process `function_call` items from response output, execute your function logic with the provided arguments, and send back `FunctionCallOutput` with the results._
 
-See the full sample code in [agentFunctionTool.ts](https://github.com/Azure/azure-sdk-for-js/blob/@azure/ai-projects_2.11.0/sdk/ai/ai-projects/samples-dev/agents/agentFunctionTool.ts).
+See the full sample code in [agentFunctionTool.ts](https://github.com/Azure/azure-sdk-for-js/blob/@azure/ai-projects_2.12.0/sdk/ai/ai-projects/samples-dev/agents/agentFunctionTool.ts).
 
 - **Memory Search Tool (Preview)**
 
@@ -1010,7 +1013,7 @@ const agent = await project.agents.createVersion("MemorySearchAgent", {
 });
 ```
 
-See the full sample code in [agentMemorySearch.ts](https://github.com/Azure/azure-sdk-for-js/blob/@azure/ai-projects_2.11.0/sdk/ai/ai-projects/samples-dev/agents/tools/agentMemorySearch.ts).
+See the full sample code in [agentMemorySearch.ts](https://github.com/Azure/azure-sdk-for-js/blob/@azure/ai-projects_2.12.0/sdk/ai/ai-projects/samples-dev/agents/tools/agentMemorySearch.ts).
 
 #### Connection-Based Tools
 
@@ -1046,7 +1049,7 @@ const agent = await project.agents.createVersion("MyAISearchAgent", {
 console.log(`Agent created (id: ${agent.id}, name: ${agent.name}, version: ${agent.version})`);
 ```
 
-See the full sample code in [agentAiSearch.ts](https://github.com/Azure/azure-sdk-for-js/blob/@azure/ai-projects_2.11.0/sdk/ai/ai-projects/samples-dev/agents/tools/agentAiSearch.ts).
+See the full sample code in [agentAiSearch.ts](https://github.com/Azure/azure-sdk-for-js/blob/@azure/ai-projects_2.12.0/sdk/ai/ai-projects/samples-dev/agents/tools/agentAiSearch.ts).
 
 **Bing Grounding**
 
@@ -1074,7 +1077,7 @@ const agent = await project.agents.createVersion("MyBingGroundingAgent", {
 console.log(`Agent created (id: ${agent.id}, name: ${agent.name}, version: ${agent.version})`);
 ```
 
-See the full sample code in [agentBingGrounding.ts](https://github.com/Azure/azure-sdk-for-js/blob/@azure/ai-projects_2.11.0/sdk/ai/ai-projects/samples-dev/agents/tools/agentBingGrounding.ts).
+See the full sample code in [agentBingGrounding.ts](https://github.com/Azure/azure-sdk-for-js/blob/@azure/ai-projects_2.12.0/sdk/ai/ai-projects/samples-dev/agents/tools/agentBingGrounding.ts).
 
 **Bing Custom Search (Preview)**
 
@@ -1105,7 +1108,7 @@ const agent = await project.agents.createVersion("MyAgent", {
 console.log(`Agent created (id: ${agent.id}, name: ${agent.name}, version: ${agent.version})`);
 ```
 
-See the full sample code in [agentBingCustomSearch.ts](https://github.com/Azure/azure-sdk-for-js/blob/@azure/ai-projects_2.11.0/sdk/ai/ai-projects/samples-dev/agents/tools/agentBingCustomSearch.ts).
+See the full sample code in [agentBingCustomSearch.ts](https://github.com/Azure/azure-sdk-for-js/blob/@azure/ai-projects_2.12.0/sdk/ai/ai-projects/samples-dev/agents/tools/agentBingCustomSearch.ts).
 
 **Microsoft Fabric (Preview)**
 
@@ -1133,7 +1136,7 @@ const agent = await project.agents.createVersion("MyFabricAgent", {
 console.log(`Agent created (id: ${agent.id}, name: ${agent.name}, version: ${agent.version})`);
 ```
 
-See the full sample code in [agentFabric.ts](https://github.com/Azure/azure-sdk-for-js/blob/@azure/ai-projects_2.11.0/sdk/ai/ai-projects/samples-dev/agents/tools/agentFabric.ts).
+See the full sample code in [agentFabric.ts](https://github.com/Azure/azure-sdk-for-js/blob/@azure/ai-projects_2.12.0/sdk/ai/ai-projects/samples-dev/agents/tools/agentFabric.ts).
 
 **Microsoft SharePoint (Preview)**
 
@@ -1163,7 +1166,7 @@ const agent = await project.agents.createVersion("MyAgent", {
 console.log(`Agent created (id: ${agent.id}, name: ${agent.name}, version: ${agent.version})`);
 ```
 
-See the full sample code in [agentSharepoint.ts](https://github.com/Azure/azure-sdk-for-js/blob/@azure/ai-projects_2.11.0/sdk/ai/ai-projects/samples-dev/agents/tools/agentSharepoint.ts).
+See the full sample code in [agentSharepoint.ts](https://github.com/Azure/azure-sdk-for-js/blob/@azure/ai-projects_2.12.0/sdk/ai/ai-projects/samples-dev/agents/tools/agentSharepoint.ts).
 
 **Browser Automation**
 
@@ -1193,7 +1196,7 @@ const agent = await project.agents.createVersion("MyAgent", {
 console.log(`Agent created (id: ${agent.id}, name: ${agent.name}, version: ${agent.version})`);
 ```
 
-See the full sample code in [agentBrowserAutomation.ts](https://github.com/Azure/azure-sdk-for-js/blob/@azure/ai-projects_2.11.0/sdk/ai/ai-projects/samples-dev/agents/tools/agentBrowserAutomation.ts).
+See the full sample code in [agentBrowserAutomation.ts](https://github.com/Azure/azure-sdk-for-js/blob/@azure/ai-projects_2.12.0/sdk/ai/ai-projects/samples-dev/agents/tools/agentBrowserAutomation.ts).
 
 Set `FOUNDRY_PROJECT_ENDPOINT`, `FOUNDRY_MODEL_NAME`, and
 `BROWSER_AUTOMATION_PROJECT_CONNECTION_ID` (the project connection resource ID for
@@ -1232,7 +1235,7 @@ const agent = await project.agents.createVersion("agent-mcp-connection-auth", {
 console.log(`Agent created (id: ${agent.id}, name: ${agent.name}, version: ${agent.version})`);
 ```
 
-See the full sample code in [agentMcpConnectionAuth.ts](https://github.com/Azure/azure-sdk-for-js/blob/@azure/ai-projects_2.11.0/sdk/ai/ai-projects/samples-dev/agents/tools/agentMcpConnectionAuth.ts).
+See the full sample code in [agentMcpConnectionAuth.ts](https://github.com/Azure/azure-sdk-for-js/blob/@azure/ai-projects_2.12.0/sdk/ai/ai-projects/samples-dev/agents/tools/agentMcpConnectionAuth.ts).
 
 **Agent-to-Agent (A2A) (Preview)**
 
@@ -1255,7 +1258,7 @@ const agent = await project.agents.createVersion("MyA2AAgent", {
 console.log(`Agent created (id: ${agent.id}, name: ${agent.name}, version: ${agent.version})`);
 ```
 
-See the full sample code in [agentAgentToAgent.ts](https://github.com/Azure/azure-sdk-for-js/blob/@azure/ai-projects_2.11.0/sdk/ai/ai-projects/samples-dev/agents/tools/agentAgentToAgent.ts).
+See the full sample code in [agentAgentToAgent.ts](https://github.com/Azure/azure-sdk-for-js/blob/@azure/ai-projects_2.12.0/sdk/ai/ai-projects/samples-dev/agents/tools/agentAgentToAgent.ts).
 
 **OpenAPI with Project Connection**
 
@@ -1302,9 +1305,9 @@ const agent = await project.agents.createVersion("MyOpenApiConnectionAgent", {
 console.log(`Agent created (id: ${agent.id}, name: ${agent.name}, version: ${agent.version})`);
 ```
 
-See the full sample code in [agentOpenApiConnectionAuth.ts](https://github.com/Azure/azure-sdk-for-js/blob/@azure/ai-projects_2.11.0/sdk/ai/ai-projects/samples-dev/agents/tools/agentOpenApiConnectionAuth.ts).
+See the full sample code in [agentOpenApiConnectionAuth.ts](https://github.com/Azure/azure-sdk-for-js/blob/@azure/ai-projects_2.12.0/sdk/ai/ai-projects/samples-dev/agents/tools/agentOpenApiConnectionAuth.ts).
 
-For complete working examples of all tools, see the [samples-dev directory](https://github.com/Azure/azure-sdk-for-js/tree/@azure/ai-projects_2.11.0/sdk/ai/ai-projects/samples-dev).
+For complete working examples of all tools, see the [samples-dev directory](https://github.com/Azure/azure-sdk-for-js/tree/@azure/ai-projects_2.12.0/sdk/ai/ai-projects/samples-dev).
 
 ### Evaluation
 
@@ -1338,14 +1341,14 @@ const evalObject = await openAIClient.evals.create({
 console.log(`Evaluation created (id: ${evalObject.id}, name: ${evalObject.name})`);
 ```
 
-See the full sample code in [agentEvaluation.ts](https://github.com/Azure/azure-sdk-for-js/blob/@azure/ai-projects_2.11.0/sdk/ai/ai-projects/samples-dev/evaluations/agentEvaluation.ts).
+See the full sample code in [agentEvaluation.ts](https://github.com/Azure/azure-sdk-for-js/blob/@azure/ai-projects_2.12.0/sdk/ai/ai-projects/samples-dev/evaluations/agentEvaluation.ts).
 
 ### Deployments operations
 
 The code below shows some Deployments operations, which allow you to enumerate the AI models deployed to your Microsoft Foundry Projects. These models can be seen in the "Models + endpoints" tab in your Microsoft Foundry Project. Full samples can be found under the "deployment" folder in the [package samples][samples].
 
 ```ts snippet:deployments
-import { ModelDeployment } from "@azure/ai-projects";
+import { type ModelDeployment } from "@azure/ai-projects";
 
 const modelPublisher = process.env["MODEL_PUBLISHER"] || "<model publisher>";
 console.log("List all deployments:");
@@ -1404,7 +1407,7 @@ if (deployments.length > 0) {
 The code below shows some Connection operations, which allow you to enumerate the Azure Resources connected to your Microsoft Foundry Projects. These connections can be seen in the "Management Center", in the "Connected resources" tab in your Microsoft Foundry Project. Full samples can be found under the "connections" folder in the [package samples][samples].
 
 ```ts snippet:connections
-import { Connection } from "@azure/ai-projects";
+import { type Connection } from "@azure/ai-projects";
 
 // List the details of all the connections
 const connections: Connection[] = [];
@@ -1453,7 +1456,7 @@ can import `AIProjectClient` and `VoiceAgentRealtimeClient` from `@azure/ai-proj
 dataset and model REST operations without Node.js filesystem polyfills.
 
 ```ts snippet:datasets
-import { DatasetVersionUnion } from "@azure/ai-projects";
+import { type DatasetVersionUnion } from "@azure/ai-projects";
 
 const VERSION1 = "1.0";
 const VERSION2 = "2.0";
@@ -1560,7 +1563,7 @@ The code below shows some Indexes operations. Full samples can be found under th
 folder in the [package samples][samples].
 
 ```ts snippet:indexes
-import { AzureAISearchIndex } from "@azure/ai-projects";
+import { type AzureAISearchIndex } from "@azure/ai-projects";
 
 const indexName = "sample-index";
 const version = "1";
@@ -1597,7 +1600,7 @@ await project.indexes.delete(indexName, version);
 The code below shows how to create fine-tuning jobs using the OpenAI client. These operations support various fine-tuning techniques like Supervised Fine-Tuning (SFT), Reinforcement Fine-Tuning (RFT), and Direct Performance Optimization (DPO). Full samples can be found under the "finetuning" folder in the [package samples][samples].
 
 ```ts snippet:finetuning
-import { JobCreateParams } from "openai/resources/fine-tuning/jobs";
+import { type JobCreateParams } from "openai/resources/fine-tuning/jobs";
 
 const trainingFilePath = "training_data_path.jsonl";
 const validationFilePath = "validation_data_path.jsonl";
@@ -1646,7 +1649,7 @@ Sessions provide isolated sandbox environments for agent interactions. This
 example requires a hosted agent deployment that supports session operations.
 
 ```ts snippet:agent-sessions
-import { VersionRefIndicator } from "@azure/ai-projects";
+import { type VersionRefIndicator } from "@azure/ai-projects";
 
 const agentName = "MySessionAgent";
 // Create a session for the agent
@@ -1668,17 +1671,17 @@ const uploadResult = await project.agents.uploadSessionFile(
 console.log(`Uploaded file: ${uploadResult.path} (${uploadResult.bytes_written} bytes)`);
 ```
 
-See the full sample code in [agentSessions.ts](https://github.com/Azure/azure-sdk-for-js/blob/@azure/ai-projects_2.11.0/sdk/ai/ai-projects/samples-dev/agents/agentSessions.ts)
-and the matching [notebook](https://github.com/Azure/azure-sdk-for-js/blob/@azure/ai-projects_2.11.0/sdk/ai/ai-projects/samples-dev/agents/agentSessions.ipynb).
+See the full sample code in [agentSessions.ts](https://github.com/Azure/azure-sdk-for-js/blob/@azure/ai-projects_2.12.0/sdk/ai/ai-projects/samples-dev/agents/agentSessions.ts)
+and the matching [notebook](https://github.com/Azure/azure-sdk-for-js/blob/@azure/ai-projects_2.12.0/sdk/ai/ai-projects/samples-dev/agents/agentSessions.ipynb).
 
-### Skills operations (preview)
+### Skills operations
 
-The `.beta.skills` operations let you create and manage reusable skills that define agent capabilities.
+The `.skills` operations let you create and manage reusable skills without a preview header. Attaching skills to agents remains in preview.
 
 ```ts snippet:skills
 const skillName = "sample-skill";
 // Create a new skill
-const created = await project.beta.skills.create(skillName, {
+const created = await project.skills.create(skillName, {
   inlineContent: {
     description: "Example skill created by the @azure/ai-projects sample.",
     instructions: "You are a helpful assistant that answers questions concisely.",
@@ -1687,18 +1690,18 @@ const created = await project.beta.skills.create(skillName, {
 });
 console.log(`Skill created: ${created.name} (id: ${created.skill_id})`);
 // Retrieve the skill
-const fetched = await project.beta.skills.get(skillName);
+const fetched = await project.skills.get(skillName);
 console.log(`Retrieved skill: ${fetched.name} (id: ${fetched.id})`);
 ```
 
-See the full sample code in [skillBasic.ts](https://github.com/Azure/azure-sdk-for-js/blob/@azure/ai-projects_2.11.0/sdk/ai/ai-projects/samples-dev/skills/skillBasic.ts).
+See the full sample code in [skillBasic.ts](https://github.com/Azure/azure-sdk-for-js/blob/@azure/ai-projects_2.12.0/sdk/ai/ai-projects/samples-dev/skills/skillBasic.ts).
 
 ### Toolboxes operations (preview)
 
 The `.toolboxes` operations let you create and manage toolboxes — reusable collections of tools that can be shared across agents.
 
 ```ts snippet:toolboxes
-import { ToolUnion, MCPTool } from "@azure/ai-projects";
+import { type ToolUnion, type MCPTool } from "@azure/ai-projects";
 
 const toolboxName = "mcp";
 // Define tools for the toolbox
@@ -1721,7 +1724,7 @@ const fetched = await project.toolboxes.get(toolboxName);
 console.log(`Retrieved toolbox: ${fetched.name} (${fetched.id})`);
 ```
 
-See the full sample code in [toolboxesCrud.ts](https://github.com/Azure/azure-sdk-for-js/blob/@azure/ai-projects_2.11.0/sdk/ai/ai-projects/samples-dev/toolboxes/toolboxesCrud.ts).
+See the full sample code in [toolboxesCrud.ts](https://github.com/Azure/azure-sdk-for-js/blob/@azure/ai-projects_2.12.0/sdk/ai/ai-projects/samples-dev/toolboxes/toolboxesCrud.ts).
 
 ## Tracing
 
@@ -1843,8 +1846,8 @@ to record text, transcripts, and tool arguments/results, which can contain sensi
 Raw media, credentials, query values, telephone numbers, SDP, and raw error/close messages
 are not recorded. Read/list operations use the existing HTTP pipeline tracing.
 
-See [realtime tracing sample](https://github.com/Azure/azure-sdk-for-js/blob/@azure/ai-projects_2.11.0/sdk/ai/ai-projects/samples-dev/agents/agentVoiceRealtimeWithTracing.ts)
-and [REST tracing sample](https://github.com/Azure/azure-sdk-for-js/blob/@azure/ai-projects_2.11.0/sdk/ai/ai-projects/samples-dev/agents/agentVoiceRestWithTracing.ts).
+See [realtime tracing sample](https://github.com/Azure/azure-sdk-for-js/blob/@azure/ai-projects_2.12.0/sdk/ai/ai-projects/samples-dev/agents/agentVoiceRealtimeWithTracing.ts)
+and [REST tracing sample](https://github.com/Azure/azure-sdk-for-js/blob/@azure/ai-projects_2.12.0/sdk/ai/ai-projects/samples-dev/agents/agentVoiceRestWithTracing.ts).
 
 #### Azure Monitor tracing
 
@@ -1888,7 +1891,7 @@ await context.with(ctx, async () => {
 span.end();
 ```
 
-See the full sample code in [agentBasicWithAzureMonitorTracing.ts](https://github.com/Azure/azure-sdk-for-js/blob/@azure/ai-projects_2.11.0/sdk/ai/ai-projects/samples/v2/typescript/src/agents/agentBasicWithAzureMonitorTracing.ts).
+See the full sample code in [agentBasicWithAzureMonitorTracing.ts](https://github.com/Azure/azure-sdk-for-js/blob/@azure/ai-projects_2.12.0/sdk/ai/ai-projects/samples/v2/typescript/src/agents/agentBasicWithAzureMonitorTracing.ts).
 
 #### Console tracing
 
@@ -1919,7 +1922,7 @@ const project = new AIProjectClient(projectEndpoint, new DefaultAzureCredential(
 });
 ```
 
-See the full sample code in [agentBasicWithConsoleTracing.ts](https://github.com/Azure/azure-sdk-for-js/blob/@azure/ai-projects_2.11.0/sdk/ai/ai-projects/samples/v2/typescript/src/agents/agentBasicWithConsoleTracing.ts).
+See the full sample code in [agentBasicWithConsoleTracing.ts](https://github.com/Azure/azure-sdk-for-js/blob/@azure/ai-projects_2.12.0/sdk/ai/ai-projects/samples/v2/typescript/src/agents/agentBasicWithConsoleTracing.ts).
 
 ### Enabling content recording
 
@@ -1976,13 +1979,13 @@ To report issues with the client library, or request additional features, please
 
 ## Next steps
 
-Have a look at the [package samples](https://github.com/Azure/azure-sdk-for-js/tree/@azure/ai-projects_2.11.0/sdk/ai/ai-projects/samples) folder, containing fully runnable code.
+Have a look at the [package samples](https://github.com/Azure/azure-sdk-for-js/tree/@azure/ai-projects_2.12.0/sdk/ai/ai-projects/samples) folder, containing fully runnable code.
 
 ## Regenerating from TypeSpec (maintainers)
 
-This package is regenerated from the TypeSpec spec in `Azure/azure-rest-api-specs`. The six regeneration stages and their issue-assigned orchestrator are encoded as skills under [.github/skills/](https://github.com/Azure/azure-sdk-for-js/tree/@azure/ai-projects_2.11.0/sdk/ai/ai-projects/.github/skills) and can be driven end-to-end by a GitHub Copilot coding-agent task.
+This package is regenerated from the TypeSpec spec in `Azure/azure-rest-api-specs`. The six regeneration stages and their issue-assigned orchestrator are encoded as skills under [.github/skills/](https://github.com/Azure/azure-sdk-for-js/tree/@azure/ai-projects_2.12.0/sdk/ai/ai-projects/.github/skills) and can be driven end-to-end by a GitHub Copilot coding-agent task.
 
-The repository-level `ai-projects-regen` custom agent is only a GitHub discovery entry point. The issue-assigned workflow is owned by the package-local [`run-issue-regeneration` skill](https://github.com/Azure/azure-sdk-for-js/tree/@azure/ai-projects_2.11.0/sdk/ai/ai-projects/.github/skills/run-issue-regeneration).
+The repository-level `ai-projects-regen` custom agent is only a GitHub discovery entry point. The issue-assigned workflow is owned by the package-local [`run-issue-regeneration` skill](https://github.com/Azure/azure-sdk-for-js/tree/@azure/ai-projects_2.12.0/sdk/ai/ai-projects/.github/skills/run-issue-regeneration).
 
 To start the workflow from an issue, include exactly one value for each required label in the issue description:
 
@@ -2010,7 +2013,7 @@ Prerequisites:
 - Membership in an organization with the GitHub Copilot coding agent enabled for the target repo.
 - Push access to the target repo (the cloud agent uses its own GitHub App identity to push and open the draft PR).
 
-Caveat: the dispatched prompt runs `pnpm install --filter "@azure/ai-projects..."` and `pnpm turbo build --filter="@azure/ai-projects..." --token 1` inline at the start of the task. If the cloud agent's sandbox blocks those network calls, the task will fail at setup; in that case run the skills locally, or coordinate with the SDK build team to add a centrally-managed `copilot-setup-steps.yml` workflow at the repo root.
+Caveat: the Copilot cloud agent must not clone other repositories, so it cannot fetch the TypeSpec sources itself. Before each session, the repository's `copilot-setup-steps.yml` workflow runs the `regenerate-from-typespec` skill's `stage-spec-input.ps1`, which stages the sources for the `TypeSpec commit` named in the linked issue (or in the task's pull request description). If a session reports that the staged input is missing, start the regeneration from an issue as described above, or run the skills locally.
 
 ## Contributing
 
@@ -2032,11 +2035,11 @@ additional questions or comments.
 <!-- LINKS -->
 
 [code_of_conduct]: https://opensource.microsoft.com/codeofconduct/
-[default_azure_credential]: https://github.com/Azure/azure-sdk-for-js/tree/@azure/ai-projects_2.11.0/sdk/identity/identity#defaultazurecredential
+[default_azure_credential]: https://github.com/Azure/azure-sdk-for-js/tree/@azure/ai-projects_2.12.0/sdk/identity/identity#defaultazurecredential
 [azure_sub]: https://azure.microsoft.com/free/
 [evaluators]: https://learn.microsoft.com/azure/ai-studio/how-to/develop/evaluate-sdk
 [evaluator_library]: https://learn.microsoft.com/azure/ai-studio/how-to/evaluate-generative-ai-app#view-and-manage-the-evaluators-in-the-evaluator-library
 [ai_foundry_data_plane_rest_apis]: https://learn.microsoft.com/rest/api/aifoundry/aiprojects/operation-groups?view=rest-aifoundry-aiprojects-v1
 [ai_project_client_endpoint]: https://learn.microsoft.com/azure/ai-foundry/how-to/develop/sdk-overview?tabs=sync&pivots=programming-language-javascript
-[samples]: https://github.com/Azure/azure-sdk-for-js/tree/@azure/ai-projects_2.11.0/sdk/ai/ai-projects/samples
+[samples]: https://github.com/Azure/azure-sdk-for-js/tree/@azure/ai-projects_2.12.0/sdk/ai/ai-projects/samples
 

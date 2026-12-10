@@ -5,9 +5,9 @@ ms.date: 12/10/2026
 ms.topic: reference
 ms.devlang: javascript
 ms.service: azure-event-grid
+ms.custom: devcenter
 ms.prod: 
 manager: angerobe
-ms.custom: devcenter
 ---
 # Azure Event Grid libraries for JavaScript
 

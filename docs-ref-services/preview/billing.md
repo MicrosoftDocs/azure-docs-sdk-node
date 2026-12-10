@@ -5,8 +5,8 @@ ms.date: 12/10/2026
 ms.topic: reference
 ms.devlang: javascript
 ms.service: billing
-ms.product: 
 manager: timlt
+ms.product: 
 ---
 # Azure Billing modules for JavaScript
 

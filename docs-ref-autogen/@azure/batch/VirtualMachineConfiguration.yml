@@ -77,6 +77,22 @@ properties:
       return:
         description: ''
         type: <xref uid="@azure/batch.VMExtension" />[]
+  - name: hardwareProfile
+    uid: '@azure/batch.VirtualMachineConfiguration.hardwareProfile'
+    package: '@azure/batch'
+    summary: >-
+      Specifies the hardware settings for the Compute Nodes. This property is
+      not supported for pools created via auto-pool (as part of a job or job
+      schedule); the request will be rejected if it is specified in that
+      context.
+    fullName: hardwareProfile
+    remarks: ''
+    isDeprecated: false
+    syntax:
+      content: 'hardwareProfile?: HardwareProfile'
+      return:
+        description: ''
+        type: <xref uid="@azure/batch.HardwareProfile" />
   - name: imageReference
     uid: '@azure/batch.VirtualMachineConfiguration.imageReference'
     package: '@azure/batch'
@@ -163,6 +179,47 @@ properties:
       return:
         description: ''
         type: <xref uid="@azure/batch.BatchOsDisk" />
+  - name: placement
+    uid: '@azure/batch.VirtualMachineConfiguration.placement'
+    package: '@azure/batch'
+    summary: >-
+      The availability zone placement policy for Compute Nodes in the Pool. Set
+      zonePlacementPolicy to Auto to delegate availability zone selection and
+      balancing to the Virtual Machine Scale Set.
+
+      On Pool creation, if placement is omitted, Batch uses
+      nodePlacementConfiguration when it is specified; otherwise, the Pool uses
+      Regional placement, which provides no availability zone distribution
+      guarantee. This property cannot be combined with
+      nodePlacementConfiguration.
+
+      On PATCH, omitting placement preserves the existing placement policy,
+      including when virtualMachineConfiguration is supplied.
+    fullName: placement
+    remarks: ''
+    isDeprecated: false
+    syntax:
+      content: 'placement?: Placement'
+      return:
+        description: ''
+        type: <xref uid="@azure/batch.Placement" />
+  - name: resiliencyPolicy
+    uid: '@azure/batch.VirtualMachineConfiguration.resiliencyPolicy'
+    package: '@azure/batch'
+    summary: >-
+      The resiliency policy for Compute Nodes in the Pool. This property
+      requires placement.zonePlacementPolicy to be Auto.
+
+      On PATCH, omitting resiliencyPolicy preserves the existing resiliency
+      policy independently of whether placement is supplied.
+    fullName: resiliencyPolicy
+    remarks: ''
+    isDeprecated: false
+    syntax:
+      content: 'resiliencyPolicy?: ResiliencyPolicy'
+      return:
+        description: ''
+        type: <xref uid="@azure/batch.ResiliencyPolicy" />
   - name: securityProfile
     uid: '@azure/batch.VirtualMachineConfiguration.securityProfile'
     package: '@azure/batch'

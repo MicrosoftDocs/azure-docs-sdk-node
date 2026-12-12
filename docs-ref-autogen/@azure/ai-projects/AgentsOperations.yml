@@ -375,6 +375,35 @@ properties:
         type: >-
           (agentName: string, options?: AgentsGetOptionalParams) =&gt;
           Promise&lt;Agent&gt;
+  - name: getAuthorization
+    uid: '@azure/ai-projects.AgentsOperations.getAuthorization'
+    package: '@azure/ai-projects'
+    summary: >-
+      Returns the calling user's authorization of a connection for the agent.
+      Read-only; never creates a link or a
+
+      grant. While `status` is `authorization_required`, the response carries
+      `Retry-After`; poll no faster than that.
+
+      Returns `400` (`connection_not_oauth2`) when the connection's auth type
+      isn't OAuth2, and `404`
+
+      (`connection_not_found`) when the connection doesn't exist or no version
+      the agent endpoint routes to uses it.
+    fullName: getAuthorization
+    remarks: ''
+    isDeprecated: false
+    syntax:
+      content: >-
+        getAuthorization: (agentName: string, connection: string, options?:
+        AgentsGetAuthorizationOptionalParams) =>
+        Promise<ConnectionAuthorization>
+      return:
+        description: ''
+        type: >-
+          (agentName: string, connection: string, options?:
+          AgentsGetAuthorizationOptionalParams) =&gt;
+          Promise&lt;ConnectionAuthorization&gt;
   - name: getMicrosoft365Package
     uid: '@azure/ai-projects.AgentsOperations.getMicrosoft365Package'
     package: '@azure/ai-projects'
@@ -561,6 +590,31 @@ properties:
         type: >-
           (agentName: string, agentVersion: string, options?:
           AgentsGetVersionOptionalParams) =&gt; Promise&lt;AgentVersion&gt;
+  - name: grantAuthorization
+    uid: '@azure/ai-projects.AgentsOperations.grantAuthorization'
+    package: '@azure/ai-projects'
+    summary: >-
+      Starts authorization of a connection for the agent. Returns a sign-in
+      `url` when the user must authorize. Each
+
+      call can return a new link; use the latest. Returns `400`
+      (`connection_not_oauth2`) and `404`
+
+      (`connection_not_found`) under the same conditions as get.
+    fullName: grantAuthorization
+    remarks: ''
+    isDeprecated: false
+    syntax:
+      content: >-
+        grantAuthorization: (agentName: string, connection: string, options?:
+        AgentsGrantAuthorizationOptionalParams) =>
+        Promise<ConnectionAuthorization>
+      return:
+        description: ''
+        type: >-
+          (agentName: string, connection: string, options?:
+          AgentsGrantAuthorizationOptionalParams) =&gt;
+          Promise&lt;ConnectionAuthorization&gt;
   - name: list
     uid: '@azure/ai-projects.AgentsOperations.list'
     package: '@azure/ai-projects'
@@ -747,6 +801,27 @@ properties:
           (agentName: string, publishScope: Microsoft365PublishScope, options?:
           PublishToMicrosoft365OptionalParams) =&gt;
           Promise&lt;Microsoft365PublishResponse&gt;
+  - name: revokeAuthorization
+    uid: '@azure/ai-projects.AgentsOperations.revokeAuthorization'
+    package: '@azure/ai-projects'
+    summary: >-
+      Revokes the calling user's authorization of a connection for the agent, so
+      Foundry stops using the credential.
+
+      Succeeds when no authorization exists. The connection and the agent
+      remain.
+    fullName: revokeAuthorization
+    remarks: ''
+    isDeprecated: false
+    syntax:
+      content: >-
+        revokeAuthorization: (agentName: string, connection: string, options?:
+        AgentsRevokeAuthorizationOptionalParams) => Promise<void>
+      return:
+        description: ''
+        type: >-
+          (agentName: string, connection: string, options?:
+          AgentsRevokeAuthorizationOptionalParams) =&gt; Promise&lt;void&gt;
   - name: stopSession
     uid: '@azure/ai-projects.AgentsOperations.stopSession'
     package: '@azure/ai-projects'
@@ -765,6 +840,44 @@ properties:
         type: >-
           (agentName: string, sessionId: string, options?:
           AgentsStopSessionOptionalParams) =&gt; Promise&lt;void&gt;
+  - name: unpublishFromMicrosoft365
+    uid: '@azure/ai-projects.AgentsOperations.unpublishFromMicrosoft365'
+    package: '@azure/ai-projects'
+    summary: >-
+      Unpublishes a Foundry agent from Microsoft 365 / Microsoft Teams.
+
+
+      Tenant-scoped agent unpublishing is not supported. Requests to unpublish a
+      Tenant publication fail with
+
+      `400 Bad Request` and root error code
+      `TenantScopedAgentUnpublishingNotSupported`.
+
+      The caller must be authorized to unpublish the agent in its Foundry
+      project.
+
+      Authorization to the Foundry agent and authorization to remove the
+      Microsoft 365 title are separate checks.
+
+      In legacy delegated-user cleanup flows, if the published title is owned by
+      a delegated publisher, the caller must
+
+      also be authorized to remove that title. This is a conditional legacy
+      ownership requirement, not a universal
+
+      requirement for all unpublish operations.
+    fullName: unpublishFromMicrosoft365
+    remarks: ''
+    isDeprecated: false
+    syntax:
+      content: >-
+        unpublishFromMicrosoft365: (agentName: string, options?:
+        UnpublishFromMicrosoft365OptionalParams) => Promise<void>
+      return:
+        description: ''
+        type: >-
+          (agentName: string, options?: UnpublishFromMicrosoft365OptionalParams)
+          =&gt; Promise&lt;void&gt;
   - name: updateAgent
     uid: '@azure/ai-projects.AgentsOperations.updateAgent'
     package: '@azure/ai-projects'

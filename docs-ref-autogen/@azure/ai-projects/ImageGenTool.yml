@@ -36,6 +36,24 @@ properties:
       return:
         description: ''
         type: '"auto" | "transparent" | "opaque"'
+  - name: complexity
+    uid: '@azure/ai-projects.ImageGenTool.complexity'
+    package: '@azure/ai-projects'
+    summary: |-
+      Computation spent planning the image, independently of rendering quality.
+        Overrides the outer response's `reasoning.effort` for image generation.
+        When omitted, inherits a supported outer reasoning effort or uses the
+        image model's configured default.
+        For SVG output, controls the reference image, not the SVG author's
+        reasoning.
+    fullName: complexity
+    remarks: ''
+    isDeprecated: false
+    syntax:
+      content: 'complexity?: "low" | "medium" | "high"'
+      return:
+        description: ''
+        type: '"low" | "medium" | "high"'
   - name: description
     uid: '@azure/ai-projects.ImageGenTool.description'
     package: '@azure/ai-projects'
@@ -50,6 +68,32 @@ properties:
       return:
         description: ''
         type: string
+  - name: frame_count
+    uid: '@azure/ai-projects.ImageGenTool.frame_count'
+    package: '@azure/ai-projects'
+    summary: 'Number of GIF frames. Requires `output_format` to be `gif`. Default: 9.'
+    fullName: frame_count
+    remarks: ''
+    isDeprecated: false
+    syntax:
+      content: 'frame_count?: number'
+      return:
+        description: ''
+        type: number
+  - name: frame_duration_ms
+    uid: '@azure/ai-projects.ImageGenTool.frame_duration_ms'
+    package: '@azure/ai-projects'
+    summary: |-
+      Duration of each GIF frame in milliseconds, rounded to 10 ms.
+        Requires `output_format` to be `gif`. Default: 200.
+    fullName: frame_duration_ms
+    remarks: ''
+    isDeprecated: false
+    syntax:
+      content: 'frame_duration_ms?: number'
+      return:
+        description: ''
+        type: number
   - name: input_fidelity
     uid: '@azure/ai-projects.ImageGenTool.input_fidelity'
     package: '@azure/ai-projects'
@@ -85,19 +129,21 @@ properties:
     isDeprecated: false
     syntax:
       content: >-
-        model?: "gpt-image-1" | "gpt-image-1-mini" | "gpt-image-1.5" |
-        "gpt-image-2" | "gpt-image-2-2026-04-21" | "gpt-image-2.5-sunburst" |
+        model?: "gpt-image-1" | "gpt-image-1-mini" | "gpt-image-2" |
+        "gpt-image-2-2026-04-21" | "gpt-image-2.5-sunburst" |
         "gpt-image-2.5-sunburst-2026-09-08" | "gpt-image-2.5-flare" |
-        "gpt-image-2.5-flare-2026-09-08"
+        "gpt-image-2.5-flare-2026-09-08" | "gpt-image-2.6-sunburst" |
+        "gpt-image-2.6-flare" | "gpt-image-1.5" | "chatgpt-image-latest"
       return:
         description: ''
         type: >-
-          "gpt-image-1" | "gpt-image-1-mini" | "<xref uid="gpt-image-1.5" />" |
-          "gpt-image-2" | "gpt-image-2-2026-04-21" | "<xref
-          uid="gpt-image-2.5-sunburst" />" | "<xref
-          uid="gpt-image-2.5-sunburst-2026-09-08" />" | "<xref
+          "gpt-image-1" | "gpt-image-1-mini" | "gpt-image-2" |
+          "gpt-image-2-2026-04-21" | "<xref uid="gpt-image-2.5-sunburst" />" |
+          "<xref uid="gpt-image-2.5-sunburst-2026-09-08" />" | "<xref
           uid="gpt-image-2.5-flare" />" | "<xref
-          uid="gpt-image-2.5-flare-2026-09-08" />"
+          uid="gpt-image-2.5-flare-2026-09-08" />" | "<xref
+          uid="gpt-image-2.6-sunburst" />" | "<xref uid="gpt-image-2.6-flare"
+          />" | "<xref uid="gpt-image-1.5" />" | "chatgpt-image-latest"
   - name: moderation
     uid: '@azure/ai-projects.ImageGenTool.moderation'
     package: '@azure/ai-projects'
@@ -140,16 +186,20 @@ properties:
     uid: '@azure/ai-projects.ImageGenTool.output_format'
     package: '@azure/ai-projects'
     summary: |-
-      The output format of the generated image. One of `png`, `webp`, or
-        `jpeg`. Default: `png`.
+      The output format of the generated image. One of `png`, `webp`, `jpeg`,
+        `gif`, or `svg`. Default: `png`. GIF and SVG output require a model
+        that supports the selected format. GIF output does not support
+        partial image streaming (`partial_images` greater than `0`),
+        `input_image_mask`, or custom `output_compression`.
+        Responses lifecycle events can still be streamed for GIF output.
     fullName: output_format
     remarks: ''
     isDeprecated: false
     syntax:
-      content: 'output_format?: "png" | "webp" | "jpeg"'
+      content: 'output_format?: "png" | "webp" | "jpeg" | "gif" | "svg"'
       return:
         description: ''
-        type: '"png" | "webp" | "jpeg"'
+        type: '"png" | "webp" | "jpeg" | "gif" | "svg"'
   - name: partial_images
     uid: '@azure/ai-projects.ImageGenTool.partial_images'
     package: '@azure/ai-projects'
@@ -205,6 +255,22 @@ properties:
       return:
         description: ''
         type: '"auto" | "1024x1024" | "1024x1536" | "1536x1024"'
+  - name: svg
+    uid: '@azure/ai-projects.ImageGenTool.svg'
+    package: '@azure/ai-projects'
+    summary: |-
+      SVG author model settings. Requires `output_format` to be `svg`.
+        When SVG model selection is enabled, omitting this object uses the
+        outer response model. Otherwise, the default SVG author is used and
+        explicit model overrides are unavailable.
+    fullName: svg
+    remarks: ''
+    isDeprecated: false
+    syntax:
+      content: 'svg?: SvgParam'
+      return:
+        description: ''
+        type: <xref uid="@azure/ai-projects.SvgParam" />
   - name: tool_configs
     uid: '@azure/ai-projects.ImageGenTool.tool_configs'
     package: '@azure/ai-projects'

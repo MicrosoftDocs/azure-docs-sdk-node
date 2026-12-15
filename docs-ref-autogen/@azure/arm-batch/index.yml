@@ -18,6 +18,8 @@ enums:
   - '@azure/arm-batch.KnownSecurityEncryptionTypes'
   - '@azure/arm-batch.KnownSeverity'
   - '@azure/arm-batch.KnownVersions'
+  - '@azure/arm-batch.KnownVirtualMachineSkuAllocationStrategy'
+  - '@azure/arm-batch.KnownZonePlacementPolicyType'
 classes:
   - '@azure/arm-batch.BatchManagementClient'
 interfaces:
@@ -88,6 +90,7 @@ interfaces:
   - '@azure/arm-batch.ContainerRegistry'
   - '@azure/arm-batch.DataDisk'
   - '@azure/arm-batch.DeploymentConfiguration'
+  - '@azure/arm-batch.DeploymentConfigurationPatch'
   - '@azure/arm-batch.DetectorResponse'
   - '@azure/arm-batch.DetectorResponseProperties'
   - '@azure/arm-batch.DiffDiskSettings'
@@ -103,6 +106,7 @@ interfaces:
   - '@azure/arm-batch.ErrorDetail'
   - '@azure/arm-batch.ErrorResponse'
   - '@azure/arm-batch.FixedScaleSettings'
+  - '@azure/arm-batch.HardwareProfile'
   - '@azure/arm-batch.HostEndpointSettings'
   - '@azure/arm-batch.IPRule'
   - '@azure/arm-batch.IPTag'
@@ -116,6 +120,8 @@ interfaces:
   - '@azure/arm-batch.LocationListSupportedVirtualMachineSkusOptionalParams'
   - '@azure/arm-batch.LocationOperations'
   - '@azure/arm-batch.ManagedDisk'
+  - '@azure/arm-batch.MaxInstancePercentPerZonePolicy'
+  - '@azure/arm-batch.MaxInstancePercentPerZonePolicyPatch'
   - '@azure/arm-batch.MetadataItem'
   - '@azure/arm-batch.MountConfiguration'
   - '@azure/arm-batch.NFSMountConfiguration'
@@ -140,6 +146,8 @@ interfaces:
   - '@azure/arm-batch.OutboundEnvironmentEndpoint'
   - '@azure/arm-batch.PageSettings'
   - '@azure/arm-batch.PagedAsyncIterableIterator'
+  - '@azure/arm-batch.Placement'
+  - '@azure/arm-batch.PlacementPatch'
   - '@azure/arm-batch.Pool'
   - '@azure/arm-batch.PoolCreateOptionalParams'
   - '@azure/arm-batch.PoolDeleteOptionalParams'
@@ -148,6 +156,8 @@ interfaces:
   - '@azure/arm-batch.PoolGetOptionalParams'
   - '@azure/arm-batch.PoolListByBatchAccountOptionalParams'
   - '@azure/arm-batch.PoolOperations'
+  - '@azure/arm-batch.PoolPatch'
+  - '@azure/arm-batch.PoolPatchProperties'
   - '@azure/arm-batch.PoolProperties'
   - '@azure/arm-batch.PoolStopResizeOptionalParams'
   - '@azure/arm-batch.PoolUpdateOptionalParams'
@@ -170,6 +180,8 @@ interfaces:
   - '@azure/arm-batch.ProxyAgentSettings'
   - '@azure/arm-batch.ProxyResource'
   - '@azure/arm-batch.PublicIPAddressConfiguration'
+  - '@azure/arm-batch.ResiliencyPolicy'
+  - '@azure/arm-batch.ResiliencyPolicyPatch'
   - '@azure/arm-batch.ResizeError'
   - '@azure/arm-batch.ResizeOperationStatus'
   - '@azure/arm-batch.Resource'
@@ -196,9 +208,27 @@ interfaces:
   - '@azure/arm-batch.VMDiskSecurityProfile'
   - '@azure/arm-batch.VMExtension'
   - '@azure/arm-batch.VirtualMachineConfiguration'
+  - '@azure/arm-batch.VirtualMachineConfigurationPatch'
   - '@azure/arm-batch.VirtualMachineFamilyCoreQuota'
+  - '@azure/arm-batch.VirtualMachineSkuProfile'
+  - '@azure/arm-batch.VirtualMachineSkuProfileVmSize'
+  - '@azure/arm-batch.VmSizeProperties'
   - '@azure/arm-batch.WindowsConfiguration'
   - '@azure/arm-batch.WindowsUserConfiguration'
+  - '@azure/arm-batch.ZoneAllocationPolicy'
+  - '@azure/arm-batch.ZoneAllocationPolicyPatch'
+variables:
+  - name: RestError
+    uid: '@azure/arm-batch.RestError'
+    package: '@azure/arm-batch'
+    summary: A custom error type for failed pipeline requests.
+    remarks: ''
+    isDeprecated: false
+    syntax:
+      content: 'RestError: RestErrorConstructor'
+      return:
+        description: ''
+        type: <xref uid="@azure/core-rest-pipeline.RestErrorConstructor" />
 typeAliases:
   - '@azure/arm-batch.AccessRuleDirection'
   - '@azure/arm-batch.AccountKeyType'
@@ -242,6 +272,7 @@ typeAliases:
   - '@azure/arm-batch.PrivateLinkServiceConnectionStatus'
   - '@azure/arm-batch.ProvisioningState'
   - '@azure/arm-batch.PublicNetworkAccessType'
+  - '@azure/arm-batch.RequestedComputeNodeDeallocationOption'
   - '@azure/arm-batch.ResourceAssociationAccessMode'
   - '@azure/arm-batch.ResourceIdentityType'
   - '@azure/arm-batch.ResourceType'
@@ -250,7 +281,24 @@ typeAliases:
   - '@azure/arm-batch.Severity'
   - '@azure/arm-batch.StorageAccountType'
   - '@azure/arm-batch.UpgradeMode'
+  - '@azure/arm-batch.VirtualMachineSkuAllocationStrategy'
+  - '@azure/arm-batch.ZonePlacementPolicyType'
 functions:
+  - name: isRestError(unknown)
+    uid: '@azure/arm-batch.isRestError'
+    package: '@azure/arm-batch'
+    summary: Typeguard for RestError
+    remarks: ''
+    isDeprecated: false
+    syntax:
+      content: 'function isRestError(e: unknown): e is RestError'
+      parameters:
+        - id: e
+          type: unknown
+          description: Something caught by a catch clause.
+      return:
+        description: ''
+        type: e is RestError
   - name: >-
       restorePoller<TResponse, TResult>(BatchManagementClient, string, (args:
       any[]) => PollerLike<OperationState<TResult>, TResult>,

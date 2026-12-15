@@ -1,6 +1,6 @@
 ---
-title: Azure PostgreSQL SDK for JavaScript
-description: Reference for Azure PostgreSQL SDK for JavaScript
+title: Azure Postgresql SDK for JavaScript
+description: Reference for Azure Postgresql SDK for JavaScript
 ms.date: 12/15/2026
 ms.topic: reference
 ms.devlang: javascript

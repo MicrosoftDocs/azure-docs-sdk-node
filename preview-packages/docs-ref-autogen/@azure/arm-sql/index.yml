@@ -16,6 +16,7 @@ enums:
   - '@azure/arm-sql.KnownBackupStorageAccessTier'
   - '@azure/arm-sql.KnownBackupStorageRedundancy'
   - '@azure/arm-sql.KnownBaselineName'
+  - '@azure/arm-sql.KnownBlockDropWhenImmutablePitrBackupInRetention'
   - '@azure/arm-sql.KnownCapabilityGroup'
   - '@azure/arm-sql.KnownCatalogCollationType'
   - '@azure/arm-sql.KnownClientClassificationSource'
@@ -26,6 +27,7 @@ enums:
   - '@azure/arm-sql.KnownDatabaseIdentityType'
   - '@azure/arm-sql.KnownDatabaseKeyType'
   - '@azure/arm-sql.KnownDatabaseLicenseType'
+  - '@azure/arm-sql.KnownDatabaseOperationType'
   - '@azure/arm-sql.KnownDatabaseReadScale'
   - '@azure/arm-sql.KnownDatabaseState'
   - '@azure/arm-sql.KnownDatabaseStatus'
@@ -42,6 +44,8 @@ enums:
   - '@azure/arm-sql.KnownElasticPoolState'
   - '@azure/arm-sql.KnownEncryptionProtectorName'
   - '@azure/arm-sql.KnownErrorType'
+  - '@azure/arm-sql.KnownExecutionType'
+  - '@azure/arm-sql.KnownExternalAdminStatus'
   - '@azure/arm-sql.KnownExternalGovernanceStatus'
   - '@azure/arm-sql.KnownFailoverGroupDatabasesSecondaryType'
   - '@azure/arm-sql.KnownFailoverGroupReplicationRole'
@@ -99,6 +103,7 @@ enums:
   - '@azure/arm-sql.KnownProvisioningState'
   - '@azure/arm-sql.KnownQueryMetricUnitType'
   - '@azure/arm-sql.KnownQueryTimeGrainType'
+  - '@azure/arm-sql.KnownReaderEndpointProvisioningState'
   - '@azure/arm-sql.KnownReadOnlyEndpointFailoverPolicy'
   - '@azure/arm-sql.KnownReadWriteEndpointFailoverPolicy'
   - '@azure/arm-sql.KnownRecommendedActionCurrentState'
@@ -123,6 +128,7 @@ enums:
   - '@azure/arm-sql.KnownServerCreateMode'
   - '@azure/arm-sql.KnownServerKeyType'
   - '@azure/arm-sql.KnownServerNetworkAccessFlag'
+  - '@azure/arm-sql.KnownServerProtectionSettingsName'
   - '@azure/arm-sql.KnownServerPublicNetworkAccessFlag'
   - '@azure/arm-sql.KnownServerTrustGroupPropertiesTrustScopesItem'
   - '@azure/arm-sql.KnownServerWorkspaceFeature'
@@ -363,9 +369,16 @@ interfaces:
   - '@azure/arm-sql.DeletedServersRecoverOptionalParams'
   - '@azure/arm-sql.DistributedAvailabilityGroup'
   - '@azure/arm-sql.DistributedAvailabilityGroupDatabase'
+  - '@azure/arm-sql.DistributedAvailabilityGroupDatabaseOperation'
+  - '@azure/arm-sql.DistributedAvailabilityGroupDatabaseOperationProperties'
   - '@azure/arm-sql.DistributedAvailabilityGroupProperties'
   - '@azure/arm-sql.DistributedAvailabilityGroupSetRole'
   - '@azure/arm-sql.DistributedAvailabilityGroupsCreateOrUpdateOptionalParams'
+  - >-
+    @azure/arm-sql.DistributedAvailabilityGroupsDatabaseOperationsGetOptionalParams
+  - >-
+    @azure/arm-sql.DistributedAvailabilityGroupsDatabaseOperationsListByDistributedAvailabilityGroupOptionalParams
+  - '@azure/arm-sql.DistributedAvailabilityGroupsDatabaseOperationsOperations'
   - '@azure/arm-sql.DistributedAvailabilityGroupsDeleteOptionalParams'
   - '@azure/arm-sql.DistributedAvailabilityGroupsFailoverOptionalParams'
   - '@azure/arm-sql.DistributedAvailabilityGroupsFailoverRequest'
@@ -649,7 +662,15 @@ interfaces:
     @azure/arm-sql.LongTermRetentionManagedInstanceBackupsListByResourceGroupInstanceOptionalParams
   - >-
     @azure/arm-sql.LongTermRetentionManagedInstanceBackupsListByResourceGroupLocationOptionalParams
+  - >-
+    @azure/arm-sql.LongTermRetentionManagedInstanceBackupsLockTimeBasedImmutabilityByResourceGroupOptionalParams
   - '@azure/arm-sql.LongTermRetentionManagedInstanceBackupsOperations'
+  - >-
+    @azure/arm-sql.LongTermRetentionManagedInstanceBackupsRemoveLegalHoldImmutabilityByResourceGroupOptionalParams
+  - >-
+    @azure/arm-sql.LongTermRetentionManagedInstanceBackupsRemoveTimeBasedImmutabilityByResourceGroupOptionalParams
+  - >-
+    @azure/arm-sql.LongTermRetentionManagedInstanceBackupsSetLegalHoldImmutabilityByResourceGroupOptionalParams
   - '@azure/arm-sql.LongTermRetentionOperationResultProperties'
   - '@azure/arm-sql.LongTermRetentionPoliciesCreateOrUpdateOptionalParams'
   - '@azure/arm-sql.LongTermRetentionPoliciesGetOptionalParams'
@@ -691,6 +712,12 @@ interfaces:
   - '@azure/arm-sql.ManagedDatabaseColumnsListByTableOptionalParams'
   - '@azure/arm-sql.ManagedDatabaseColumnsOperations'
   - '@azure/arm-sql.ManagedDatabaseExtendedAccessibilityInfo'
+  - >-
+    @azure/arm-sql.ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPoliciesGetOptionalParams
+  - >-
+    @azure/arm-sql.ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPoliciesListByRestorableDroppedManagedDatabaseOptionalParams
+  - >-
+    @azure/arm-sql.ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPoliciesOperations
   - '@azure/arm-sql.ManagedDatabaseMoveDefinition'
   - '@azure/arm-sql.ManagedDatabaseMoveOperationResult'
   - '@azure/arm-sql.ManagedDatabaseMoveOperationResultProperties'
@@ -837,6 +864,15 @@ interfaces:
   - '@azure/arm-sql.ManagedInstanceLongTermRetentionBackup'
   - '@azure/arm-sql.ManagedInstanceLongTermRetentionBackupProperties'
   - >-
+    @azure/arm-sql.ManagedInstanceLongTermRetentionBackupsLockTimeBasedImmutabilityOptionalParams
+  - '@azure/arm-sql.ManagedInstanceLongTermRetentionBackupsOperations'
+  - >-
+    @azure/arm-sql.ManagedInstanceLongTermRetentionBackupsRemoveLegalHoldImmutabilityOptionalParams
+  - >-
+    @azure/arm-sql.ManagedInstanceLongTermRetentionBackupsRemoveTimeBasedImmutabilityOptionalParams
+  - >-
+    @azure/arm-sql.ManagedInstanceLongTermRetentionBackupsSetLegalHoldImmutabilityOptionalParams
+  - >-
     @azure/arm-sql.ManagedInstanceLongTermRetentionPoliciesCreateOrUpdateOptionalParams
   - '@azure/arm-sql.ManagedInstanceLongTermRetentionPoliciesDeleteOptionalParams'
   - '@azure/arm-sql.ManagedInstanceLongTermRetentionPoliciesGetOptionalParams'
@@ -875,6 +911,13 @@ interfaces:
   - '@azure/arm-sql.ManagedInstancePrivateLinkServiceConnectionStateProperty'
   - '@azure/arm-sql.ManagedInstanceProperties'
   - '@azure/arm-sql.ManagedInstanceQuery'
+  - '@azure/arm-sql.ManagedInstanceServerProtectionSettings'
+  - >-
+    @azure/arm-sql.ManagedInstanceServerProtectionSettingsCreateOrUpdateOptionalParams
+  - '@azure/arm-sql.ManagedInstanceServerProtectionSettingsGetOptionalParams'
+  - >-
+    @azure/arm-sql.ManagedInstanceServerProtectionSettingsListByManagedInstanceOptionalParams
+  - '@azure/arm-sql.ManagedInstanceServerProtectionSettingsOperations'
   - '@azure/arm-sql.ManagedInstanceTdeCertificatesCreateOptionalParams'
   - '@azure/arm-sql.ManagedInstanceTdeCertificatesOperations'
   - '@azure/arm-sql.ManagedInstanceUpdate'
@@ -950,6 +993,7 @@ interfaces:
   - '@azure/arm-sql.MaxLimitRangeCapability'
   - '@azure/arm-sql.MaxSizeCapability'
   - '@azure/arm-sql.MaxSizeRangeCapability'
+  - '@azure/arm-sql.MetricQuery'
   - '@azure/arm-sql.MinCapacityCapability'
   - '@azure/arm-sql.NSPConfigAccessRule'
   - '@azure/arm-sql.NSPConfigAccessRuleProperties'
@@ -1005,12 +1049,30 @@ interfaces:
   - '@azure/arm-sql.ProxyResource'
   - '@azure/arm-sql.ProxyResourceWithWritableName'
   - '@azure/arm-sql.QueryCheck'
+  - '@azure/arm-sql.QueryMetric'
   - '@azure/arm-sql.QueryMetricInterval'
+  - '@azure/arm-sql.QueryMetricIntervalDetails'
   - '@azure/arm-sql.QueryMetricProperties'
+  - '@azure/arm-sql.QueryMetrics'
   - '@azure/arm-sql.QueryProperties'
   - '@azure/arm-sql.QueryStatistics'
+  - '@azure/arm-sql.QueryStatisticsDatabase'
   - '@azure/arm-sql.QueryStatisticsProperties'
+  - '@azure/arm-sql.QueryTextDatabase'
   - '@azure/arm-sql.ReadScaleCapability'
+  - '@azure/arm-sql.ReaderEndpoint'
+  - '@azure/arm-sql.ReaderEndpointPrimaryInfo'
+  - '@azure/arm-sql.ReaderEndpointProperties'
+  - '@azure/arm-sql.ReaderEndpointUpdate'
+  - '@azure/arm-sql.ReaderEndpointUpdateProperties'
+  - '@azure/arm-sql.ReaderEndpointsCreateOrUpdateOptionalParams'
+  - '@azure/arm-sql.ReaderEndpointsDeleteOptionalParams'
+  - '@azure/arm-sql.ReaderEndpointsGetOptionalParams'
+  - '@azure/arm-sql.ReaderEndpointsListByServerOptionalParams'
+  - '@azure/arm-sql.ReaderEndpointsListListByDatabaseOptionalParams'
+  - '@azure/arm-sql.ReaderEndpointsListOperations'
+  - '@azure/arm-sql.ReaderEndpointsOperations'
+  - '@azure/arm-sql.ReaderEndpointsUpdateOptionalParams'
   - '@azure/arm-sql.RecommendedAction'
   - '@azure/arm-sql.RecommendedActionErrorInfo'
   - '@azure/arm-sql.RecommendedActionImpactRecord'
@@ -1061,10 +1123,23 @@ interfaces:
   - '@azure/arm-sql.RestorableDroppedDatabasesListByServerOptionalParams'
   - '@azure/arm-sql.RestorableDroppedDatabasesOperations'
   - '@azure/arm-sql.RestorableDroppedManagedDatabase'
+  - '@azure/arm-sql.RestorableDroppedManagedDatabaseFromDroppedManagedInstance'
   - '@azure/arm-sql.RestorableDroppedManagedDatabaseProperties'
+  - >-
+    @azure/arm-sql.RestorableDroppedManagedDatabasesFromDroppedManagedInstanceGetOptionalParams
+  - >-
+    @azure/arm-sql.RestorableDroppedManagedDatabasesFromDroppedManagedInstanceListByDroppedManagedInstanceOptionalParams
+  - >-
+    @azure/arm-sql.RestorableDroppedManagedDatabasesFromDroppedManagedInstanceOperations
   - '@azure/arm-sql.RestorableDroppedManagedDatabasesGetOptionalParams'
   - '@azure/arm-sql.RestorableDroppedManagedDatabasesListByInstanceOptionalParams'
   - '@azure/arm-sql.RestorableDroppedManagedDatabasesOperations'
+  - '@azure/arm-sql.RestorableDroppedManagedInstanceByLocation'
+  - '@azure/arm-sql.RestorableDroppedManagedInstanceProperties'
+  - '@azure/arm-sql.RestorableDroppedManagedInstancesByLocationGetOptionalParams'
+  - >-
+    @azure/arm-sql.RestorableDroppedManagedInstancesByLocationListByLocationOptionalParams
+  - '@azure/arm-sql.RestorableDroppedManagedInstancesByLocationOperations'
   - '@azure/arm-sql.RestorePoint'
   - '@azure/arm-sql.RestorePointProperties'
   - '@azure/arm-sql.RestorePointsCreateOptionalParams'
@@ -1113,6 +1188,8 @@ interfaces:
   - '@azure/arm-sql.ServerAzureADAdministrator'
   - '@azure/arm-sql.ServerAzureADAdministratorsCreateOrUpdateOptionalParams'
   - '@azure/arm-sql.ServerAzureADAdministratorsDeleteOptionalParams'
+  - '@azure/arm-sql.ServerAzureADAdministratorsDisableOptionalParams'
+  - '@azure/arm-sql.ServerAzureADAdministratorsEnableOptionalParams'
   - '@azure/arm-sql.ServerAzureADAdministratorsGetOptionalParams'
   - '@azure/arm-sql.ServerAzureADAdministratorsListByServerOptionalParams'
   - '@azure/arm-sql.ServerAzureADAdministratorsOperations'
@@ -1171,6 +1248,12 @@ interfaces:
   - '@azure/arm-sql.ServerOperationsOperations'
   - '@azure/arm-sql.ServerPrivateEndpointConnection'
   - '@azure/arm-sql.ServerProperties'
+  - '@azure/arm-sql.ServerProtectionSettings'
+  - '@azure/arm-sql.ServerProtectionSettingsCreateOrUpdateOptionalParams'
+  - '@azure/arm-sql.ServerProtectionSettingsGetOptionalParams'
+  - '@azure/arm-sql.ServerProtectionSettingsListByServerOptionalParams'
+  - '@azure/arm-sql.ServerProtectionSettingsOperations'
+  - '@azure/arm-sql.ServerProtectionSettingsProperties'
   - '@azure/arm-sql.ServerSecurityAlertPoliciesCreateOrUpdateOptionalParams'
   - '@azure/arm-sql.ServerSecurityAlertPoliciesGetOptionalParams'
   - '@azure/arm-sql.ServerSecurityAlertPoliciesListByServerOptionalParams'
@@ -1335,6 +1418,13 @@ interfaces:
   - '@azure/arm-sql.TimeZonesListByLocationOptionalParams'
   - '@azure/arm-sql.TimeZonesOperations'
   - '@azure/arm-sql.TopQueries'
+  - '@azure/arm-sql.TopQueriesDatabase'
+  - '@azure/arm-sql.TopQueriesListByDatabaseOptionalParams'
+  - '@azure/arm-sql.TopQueriesOperations'
+  - '@azure/arm-sql.TopQueriesQueryTextListByQueryOptionalParams'
+  - '@azure/arm-sql.TopQueriesQueryTextOperations'
+  - '@azure/arm-sql.TopQueryStatisticsListByQueryOptionalParams'
+  - '@azure/arm-sql.TopQueryStatisticsOperations'
   - '@azure/arm-sql.TrackedResource'
   - '@azure/arm-sql.TransparentDataEncryptionProperties'
   - '@azure/arm-sql.TransparentDataEncryptionsCreateOrUpdateOptionalParams'
@@ -1427,6 +1517,7 @@ typeAliases:
   - '@azure/arm-sql.BackupStorageRedundancy'
   - '@azure/arm-sql.BaselineName'
   - '@azure/arm-sql.BlobAuditingPolicyState'
+  - '@azure/arm-sql.BlockDropWhenImmutablePitrBackupInRetention'
   - '@azure/arm-sql.CapabilityGroup'
   - '@azure/arm-sql.CapabilityStatus'
   - '@azure/arm-sql.CatalogCollationType'
@@ -1447,6 +1538,7 @@ typeAliases:
   - '@azure/arm-sql.DatabaseIdentityType'
   - '@azure/arm-sql.DatabaseKeyType'
   - '@azure/arm-sql.DatabaseLicenseType'
+  - '@azure/arm-sql.DatabaseOperationType'
   - '@azure/arm-sql.DatabaseReadScale'
   - '@azure/arm-sql.DatabaseState'
   - '@azure/arm-sql.DatabaseStatus'
@@ -1458,6 +1550,8 @@ typeAliases:
   - '@azure/arm-sql.ElasticPoolState'
   - '@azure/arm-sql.EncryptionProtectorName'
   - '@azure/arm-sql.ErrorType'
+  - '@azure/arm-sql.ExecutionType'
+  - '@azure/arm-sql.ExternalAdminStatus'
   - '@azure/arm-sql.ExternalGovernanceStatus'
   - '@azure/arm-sql.FailoverGroupDatabasesSecondaryType'
   - '@azure/arm-sql.FailoverGroupReplicationRole'
@@ -1523,6 +1617,7 @@ typeAliases:
   - '@azure/arm-sql.QueryTimeGrainType'
   - '@azure/arm-sql.ReadOnlyEndpointFailoverPolicy'
   - '@azure/arm-sql.ReadWriteEndpointFailoverPolicy'
+  - '@azure/arm-sql.ReaderEndpointProvisioningState'
   - '@azure/arm-sql.RecommendedActionCurrentState'
   - '@azure/arm-sql.RecommendedActionInitiatedBy'
   - '@azure/arm-sql.RecommendedSensitivityLabelUpdateKind'
@@ -1555,6 +1650,7 @@ typeAliases:
   - '@azure/arm-sql.ServerCreateMode'
   - '@azure/arm-sql.ServerKeyType'
   - '@azure/arm-sql.ServerNetworkAccessFlag'
+  - '@azure/arm-sql.ServerProtectionSettingsName'
   - '@azure/arm-sql.ServerPublicNetworkAccessFlag'
   - '@azure/arm-sql.ServerTrustGroupPropertiesTrustScopesItem'
   - '@azure/arm-sql.ServerWorkspaceFeature'

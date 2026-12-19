@@ -2,7 +2,7 @@
 name: OnlineDeploymentProperties
 uid: '@azure/arm-machinelearning.OnlineDeploymentProperties'
 package: '@azure/arm-machinelearning'
-summary: Base definition for endpoint deployment.
+summary: model interface OnlineDeploymentProperties
 fullName: OnlineDeploymentProperties
 remarks: ''
 isDeprecated: false
@@ -37,8 +37,8 @@ properties:
       @azure/arm-machinelearning.OnlineDeploymentProperties.egressPublicNetworkAccess
     package: '@azure/arm-machinelearning'
     summary: >-
-      If Enabled, allow egress public network access. If Disabled, this will
-      create secure egress. Default: Enabled.
+      Enum to determine whether PublicNetworkAccess is Enabled or Disabled for
+      egress of a deployment.
     fullName: egressPublicNetworkAccess
     remarks: ''
     isDeprecated: false
@@ -50,7 +50,7 @@ properties:
   - name: endpointComputeType
     uid: '@azure/arm-machinelearning.OnlineDeploymentProperties.endpointComputeType'
     package: '@azure/arm-machinelearning'
-    summary: '[Required] The compute type of the endpoint.'
+    summary: 'The discriminator possible values: Kubernetes, Managed'
     fullName: endpointComputeType
     remarks: ''
     isDeprecated: false
@@ -62,7 +62,7 @@ properties:
   - name: instanceType
     uid: '@azure/arm-machinelearning.OnlineDeploymentProperties.instanceType'
     package: '@azure/arm-machinelearning'
-    summary: Compute instance type.
+    summary: 'Compute instance type. Default: Standard_F4s_v2.'
     fullName: instanceType
     remarks: ''
     isDeprecated: false
@@ -110,11 +110,7 @@ properties:
   - name: provisioningState
     uid: '@azure/arm-machinelearning.OnlineDeploymentProperties.provisioningState'
     package: '@azure/arm-machinelearning'
-    summary: >-
-      Provisioning state for the endpoint deployment.
-
-      NOTE: This property will not be serialized. It can only be populated by
-      the server.
+    summary: Provisioning state for the endpoint deployment.
     fullName: provisioningState
     remarks: ''
     isDeprecated: false
@@ -169,6 +165,20 @@ properties:
       return:
         description: ''
         type: <xref uid="@azure/arm-machinelearning.OnlineScaleSettingsUnion" />
+  - name: startupProbe
+    uid: '@azure/arm-machinelearning.OnlineDeploymentProperties.startupProbe'
+    package: '@azure/arm-machinelearning'
+    summary: >-
+      Startup probe verify whether an application within a container has started
+      successfully.
+    fullName: startupProbe
+    remarks: ''
+    isDeprecated: false
+    syntax:
+      content: 'startupProbe?: ProbeSettings'
+      return:
+        description: ''
+        type: <xref uid="@azure/arm-machinelearning.ProbeSettings" />
 inheritedProperties:
   - name: codeConfiguration
     uid: '@azure/arm-machinelearning.OnlineDeploymentProperties.codeConfiguration'
@@ -225,10 +235,10 @@ inheritedProperties:
     remarks: ''
     isDeprecated: false
     syntax:
-      content: 'environmentVariables?: {[propertyName: string]: string | null}'
+      content: 'environmentVariables?: Record<string, string>'
       return:
         description: ''
-        type: '{[propertyName: string]: string | null}'
+        type: Record&lt;string, string&gt;
     inheritanceDescription: >-
       <b>Inherited From</b>
       [EndpointDeploymentPropertiesBase.environmentVariables](xref:@azure/arm-machinelearning.EndpointDeploymentPropertiesBase.environmentVariables)
@@ -240,10 +250,10 @@ inheritedProperties:
     remarks: ''
     isDeprecated: false
     syntax:
-      content: 'properties?: {[propertyName: string]: string | null}'
+      content: 'properties?: Record<string, string>'
       return:
         description: ''
-        type: '{[propertyName: string]: string | null}'
+        type: Record&lt;string, string&gt;
     inheritanceDescription: >-
       <b>Inherited From</b>
       [EndpointDeploymentPropertiesBase.properties](xref:@azure/arm-machinelearning.EndpointDeploymentPropertiesBase.properties)

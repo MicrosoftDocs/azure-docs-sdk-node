@@ -1,7 +1,7 @@
 ---
 title: Azure Compute Limit SDK for JavaScript
 description: Reference for Azure Compute Limit SDK for JavaScript
-ms.date: 12/18/2026
+ms.date: 12/21/2026
 ms.topic: reference
 ms.devlang: javascript
 ms.service: computelimit

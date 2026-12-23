@@ -23,7 +23,9 @@ properties:
   - name: desiredCount
     uid: '@azure/arm-computerecommender.SpotPlacementScoresInput.desiredCount'
     package: '@azure/arm-computerecommender'
-    summary: Desired instance count per region/zone based on the scope.
+    summary: >-
+      Desired instance count per region/zone based on the scope. If not set,
+      defaults to 1.
     fullName: desiredCount
     remarks: ''
     isDeprecated: false
@@ -35,7 +37,10 @@ properties:
   - name: desiredLocations
     uid: '@azure/arm-computerecommender.SpotPlacementScoresInput.desiredLocations'
     package: '@azure/arm-computerecommender'
-    summary: The desired regions
+    summary: >-
+      The desired regions. If not set, the location from the request URI is used
+      as the desired location. Each location in this list must be a valid Azure
+      region.
     fullName: desiredLocations
     remarks: ''
     isDeprecated: false
@@ -52,7 +57,29 @@ properties:
     remarks: ''
     isDeprecated: false
     syntax:
-      content: 'desiredSizes?: ResourceSize[]'
+      content: 'desiredSizes: ResourceSize[]'
       return:
         description: ''
         type: <xref uid="@azure/arm-computerecommender.ResourceSize" />[]
+  - name: priority
+    uid: '@azure/arm-computerecommender.SpotPlacementScoresInput.priority'
+    package: '@azure/arm-computerecommender'
+    summary: >-
+      The virtual machine priority to generate placement scores for: `Spot`
+      scores Classic Spot capacity and `SpotPlus` scores Spot Plus capacity. The
+      value is matched case-insensitively and leading or trailing whitespace is
+      not trimmed. An explicit value is honored whether or not Spot Plus
+      placement scores are enabled for the subscription. If omitted or null,
+      `SpotPlus` is used when Spot Plus placement scores are enabled for the
+      subscription; otherwise `Spot` is used. Any other value, including an
+      empty or whitespace-only string or a non-string value, is rejected with
+      HTTP status 400 and error code `ParameterValueInvalid`; the error message
+      lists the allowed values.
+    fullName: priority
+    remarks: ''
+    isDeprecated: false
+    syntax:
+      content: 'priority?: string'
+      return:
+        description: ''
+        type: string

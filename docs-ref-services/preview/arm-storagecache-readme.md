@@ -1,7 +1,7 @@
 ---
 title: Azure StorageCacheManagement client library for JavaScript
 keywords: Azure, javascript, SDK, API, @azure/arm-storagecache, storagecache
-ms.date: 12/23/2026
+ms.date: 12/24/2026
 ms.topic: reference
 ms.devlang: javascript
 ms.service: storagecache

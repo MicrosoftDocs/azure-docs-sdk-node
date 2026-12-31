@@ -27,28 +27,32 @@ properties:
       return:
         description: ''
         type: boolean
-  - name: publicIPAddressConfiguration
+  - name: publicIPAddressConfigurations
     uid: >-
-      @azure/arm-containerservice.AgentPoolNetworkInterface.publicIPAddressConfiguration
+      @azure/arm-containerservice.AgentPoolNetworkInterface.publicIPAddressConfigurations
     package: '@azure/arm-containerservice'
     summary: >-
-      Public IP configuration for this secondary NIC. Only valid when `type` is
-      `Standard`. Set `publicIPAddressVersion` to provision a per-VM
-      instance-level public IP for the NIC, then optionally shape it with
-      `ipTags` or `publicIPPrefixID`. If omitted, no public IP is provisioned.
-      Idle timeout is not configurable. For more information, see
+      Public IP configurations for a Standard secondary NIC on a
+      VirtualMachineScaleSets pool. Specify IPv4 alone, or IPv4 and IPv6 in
+      either order. IPv6 requires a dual-stack cluster and secondary subnet. AKS
+      Automatic and node auto-provisioning are unsupported. Configurations are
+      immutable after creation. If omitted on creation, no public IP is
+      provisioned. Older APIs expose IPv4 only; unchanged GET/PUT round trips
+      preserve the full stored configuration. For more information, see
       https://aka.ms/aks/multi-nic
-    fullName: publicIPAddressConfiguration
+    fullName: publicIPAddressConfigurations
     remarks: ''
     isDeprecated: false
     syntax:
-      content: 'publicIPAddressConfiguration?: AgentPoolNICPublicIPAddressConfiguration'
+      content: >-
+        publicIPAddressConfigurations?:
+        AgentPoolNICPublicIPAddressConfiguration[]
       return:
         description: ''
         type: >-
           <xref
           uid="@azure/arm-containerservice.AgentPoolNICPublicIPAddressConfiguration"
-          />
+          />[]
   - name: type
     uid: '@azure/arm-containerservice.AgentPoolNetworkInterface.type'
     package: '@azure/arm-containerservice'

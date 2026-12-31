@@ -1,10 +1,10 @@
 ---
 title: Azure Service Bus SDK for JavaScript
 description: Reference for Azure Service Bus SDK for JavaScript
-ms.date: 12/30/2026
+ms.date: 12/31/2026
 ms.topic: reference
 ms.devlang: javascript
-ms.service: azure-service-bus
+ms.service: servicebus
 ---
 # Azure Service Bus Modules for JavaScript
 

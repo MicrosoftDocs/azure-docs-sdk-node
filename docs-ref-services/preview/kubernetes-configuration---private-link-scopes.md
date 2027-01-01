@@ -1,7 +1,7 @@
 ---
 title: Azure Kubernetes Configuration - Private Link Scopes SDK for JavaScript
 description: Reference for Azure Kubernetes Configuration - Private Link Scopes SDK for JavaScript
-ms.date: 12/31/2026
+ms.date: 01/01/2027
 ms.topic: reference
 ms.devlang: javascript
 ms.service: kubernetesconfiguration-privatelinkscopes

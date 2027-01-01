@@ -1,7 +1,7 @@
 ---
 title: Azure Connector Namespace SDK for JavaScript
 description: Reference for Azure Connector Namespace SDK for JavaScript
-ms.date: 12/31/2026
+ms.date: 01/01/2027
 ms.topic: reference
 ms.devlang: javascript
 ms.service: connector-namespace

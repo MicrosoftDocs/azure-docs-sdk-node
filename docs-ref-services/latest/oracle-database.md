@@ -1,7 +1,7 @@
 ---
 title: Azure Oracle Database SDK for JavaScript
 description: Reference for Azure Oracle Database SDK for JavaScript
-ms.date: 12/31/2026
+ms.date: 01/01/2027
 ms.topic: reference
 ms.devlang: javascript
 ms.service: oracledatabase
